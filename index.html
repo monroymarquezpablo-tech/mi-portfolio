@@ -1093,6 +1093,43 @@
       *, *::before, *::after { animation: none !important; transition: none !important; }
     }
   
+    /* Ajuste general: mostrar completas las imágenes de todos los proyectos */
+    #project-view #pv-stage {
+      width: 100%;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.25rem;
+    }
+    #project-view #pv-stage .pv-frame-wrap {
+      width: fit-content;
+      max-width: 100%;
+      flex: 0 1 auto;
+    }
+    #project-view #pv-stage .pv-zoom-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: auto;
+      max-width: 100%;
+    }
+    #project-view #pv-stage .pv-zoom-box img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: min(100%, 55vw);
+      max-height: 78svh;
+      object-fit: contain;
+    }
+    @media (max-width: 860px) {
+      #project-view #pv-stage .pv-zoom-box img {
+        max-width: 88vw;
+        max-height: 68svh;
+      }
+    }
+
     /* Ajuste final MODO SPORT: póster A4 completo, sin recortes */
     #project-view.is-modo-sport #pv-stage {
       width: 100%;
@@ -1615,6 +1652,20 @@
         desc: "Proyecto Bella Vista.",
         cover: "img/Bella Vista.png",
         media: ["img/Bella Vista.png"]
+      },
+      {
+        slug: "bon-7-4",
+        title: "Número 7 · Bon Calso",
+        category: "VIDEOS",
+        year: "2026",
+        format: "MP4",
+        tools: "Vídeo",
+        ratio: "16 / 9",
+        art: 1,
+        label: "BON 7.4",
+        desc: "Vídeo BON 7.4.",
+        cover: "video/bon7.4.mp4",
+        media: ["video/bon7.4.mp4"]
       },
       {
         slug: "q1",
