@@ -809,6 +809,56 @@
        DETALLE DE OBRA (#/trabajos/slug)
        ============================================================ */
     .project-view { position: fixed; inset: 0; z-index: 70; background: var(--bg); overflow-y: auto; display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(290px, 0.72fr); }
+
+    /* MODO SPORT: mostrar el póster A4 completo dentro de la pantalla */
+    .project-view.is-modo-sport {
+      grid-template-columns: minmax(0, 1fr) minmax(290px, 0.38fr);
+      overflow: auto;
+    }
+    .project-view.is-modo-sport .pv-stage-col {
+      min-width: 0;
+      min-height: 100svh;
+      padding: clamp(0.75rem, 1.8vh, 1.4rem);
+      overflow: hidden;
+    }
+    .project-view.is-modo-sport .pv-frame-wrap {
+      width: fit-content;
+      max-width: 100%;
+      max-height: calc(100svh - 2.5rem);
+    }
+    .project-view.is-modo-sport .pv-zoom-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-height: calc(100svh - 2.5rem);
+      overflow: hidden;
+      cursor: default;
+    }
+    .project-view.is-modo-sport .pv-zoom-box img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: calc(100svh - 2.5rem);
+      object-fit: contain;
+      transform: none !important;
+    }
+    .project-view.is-modo-sport .pv-zoom-tag { display: none; }
+
+    @media (max-width: 860px) {
+      .project-view.is-modo-sport { grid-template-columns: 1fr; }
+      .project-view.is-modo-sport .pv-stage-col {
+        min-height: auto;
+        padding: 4.25rem 0.75rem 1rem;
+      }
+      .project-view.is-modo-sport .pv-frame-wrap,
+      .project-view.is-modo-sport .pv-zoom-box {
+        max-height: 72svh;
+      }
+      .project-view.is-modo-sport .pv-zoom-box img {
+        max-height: 72svh;
+      }
+    }
     .pv-stage-col { background: #040906; padding: clamp(1.2rem, 3vw, 2.8rem); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem; min-height: 100svh; }
     .pv-frame-wrap { width: 100%; max-width: 780px; border: 3px solid var(--green); background: var(--mat); box-shadow: 0 28px 60px rgba(0, 0, 0, 0.9), 0 0 30px rgba(44, 255, 125, 0.25); overflow: hidden; position: relative; }
     .pv-zoom-box { position: relative; overflow: hidden; cursor: zoom-in; background: #08120c; }
@@ -1042,6 +1092,48 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
     }
+  
+    /* Ajuste final MODO SPORT: póster A4 completo, sin recortes */
+    #project-view.is-modo-sport #pv-stage {
+      width: 100%;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #project-view.is-modo-sport #pv-stage .pv-frame-wrap {
+      width: auto;
+      max-width: 100%;
+      max-height: none;
+      flex: 0 1 auto;
+    }
+    #project-view.is-modo-sport #pv-stage .pv-zoom-box {
+      width: auto;
+      height: auto;
+      max-height: none;
+      overflow: visible;
+      display: block;
+    }
+    #project-view.is-modo-sport #pv-stage .pv-zoom-box img {
+      display: block;
+      width: auto;
+      height: auto;
+      /* 78% de la altura visible deja margen y conserva el A4 vertical */
+      max-height: 78svh;
+      max-width: min(100%, 55vw);
+      object-fit: contain;
+      transform: none !important;
+    }
+    #project-view.is-modo-sport #pv-stage .pv-zoom-tag {
+      display: none;
+    }
+    @media (max-width: 860px) {
+      #project-view.is-modo-sport #pv-stage .pv-zoom-box img {
+        max-height: 68svh;
+        max-width: 88vw;
+      }
+    }
+
   </style>
 </head>
 <body class="lock-scroll">
@@ -1495,6 +1587,48 @@
         desc: "Póster Modo Sport.",
         cover: "img/Modo Sport.png",
         media: ["img/Modo Sport.png"]
+      },
+      {
+        slug: "semprecor",
+        title: "SEMPRECOR",
+        category: "POSTERS",
+        year: "—",
+        format: "Imagen",
+        tools: "—",
+        ratio: "4 / 5",
+        art: 0,
+        label: "SEMPRECOR",
+        desc: "Proyecto Semprecor.",
+        cover: "img/SEMPRECOR.png",
+        media: ["img/SEMPRECOR.png"]
+      },
+      {
+        slug: "bella-vista",
+        title: "BELLA VISTA",
+        category: "POSTERS",
+        year: "—",
+        format: "Imagen",
+        tools: "—",
+        ratio: "4 / 5",
+        art: 0,
+        label: "BELLA VISTA",
+        desc: "Proyecto Bella Vista.",
+        cover: "img/Bella Vista.png",
+        media: ["img/Bella Vista.png"]
+      },
+      {
+        slug: "q1",
+        title: "Q1",
+        category: "POSTERS",
+        year: "—",
+        format: "Imagen",
+        tools: "—",
+        ratio: "4 / 5",
+        art: 0,
+        label: "Q1",
+        desc: "Proyecto Q1.",
+        cover: "img/q1.png",
+        media: ["img/q1.png"]
       },
       {
         slug: "mvrk",
@@ -2419,6 +2553,7 @@
 
       const p = projects[pIdx];
       currentSlug = slug;
+      projectView.classList.toggle("is-modo-sport", slug === "modo-sport");
       const pool = getNavPool();
       const pos = pool.findIndex((item) => item.slug === slug);
       document.getElementById("pv-counter").textContent = `${pad(pos + 1)} / ${pad(pool.length)}`;
@@ -2473,6 +2608,7 @@
       currentSlug = null;
       document.getElementById("pv-stage").innerHTML = "";
       projectView.hidden = true;
+      projectView.classList.remove("is-modo-sport");
       aboutModal.hidden = true;
       toolsModal.hidden = true;
       contactModal.hidden = true;
