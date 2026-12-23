@@ -1476,9 +1476,9 @@
 
     // =========================================================================
     // 3. EDITA TUS TRABAJOS (POSTERS o VIDEOS)
-    //    - cover: imagen fija opcional ("img/poster-1.jpg"). Si lo dejas en ""
-    //      y media[0] es un .mp4/.webm/.mov, se reproduce en bucle en la galería.
-    //    - media: ["video/murk.mp4"] o ["img/poster-1.jpg"] o ["https://youtu.be/ID"]
+    //    - cover: vista previa en la galería (imagen "img/..." o loop ligero "video/murk-loop.mp4").
+    //      Si lo dejas en "" y media[0] es un .mp4/.webm/.mov, usa media[0] en la galería.
+    //    - media: archivo completo al hacer clic (["video/murk.mp4"], ["img/poster.jpg"] o ["https://youtu.be/ID"])
     //    - ratio: proporción inicial mientras carga (ej. "16 / 9", "1 / 1", "3 / 4")
     // =========================================================================
     const projects = [
@@ -1493,7 +1493,7 @@
         art: 1,
         label: "MVRK",
         desc: "Aftermovie Mvrk @mvrkx1 Movistar Arena Madrid “ME FUI” 06/02/2026",
-        cover: "",
+        cover: "video/murk-loop.mp4",
         media: ["video/murk.mp4"]
       },
       {
