@@ -253,26 +253,74 @@
     .win-title { font-family: var(--font-display); font-style: italic; font-weight: 900; font-size: clamp(1.7rem, 4vw, 2.4rem); text-transform: uppercase; margin: 1rem 0 0.5rem; color: var(--ink); text-shadow: 0 3px 0 var(--green-deep), 0 0 18px rgba(44, 255, 125, 0.35); }
     .win-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--line-soft); }
 
-    /* Dock macOS clásico dentro de ventana verde arcade */
-    .arcade-window.is-dock-window { width: min(860px, 100%); }
+    /* Dock macOS cristalizado dentro de ventana verde arcade */
+    .arcade-window.is-dock-window { width: min(880px, 100%); }
     .mac-dock-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin: 0.4rem 0 0.85rem; font-family: var(--font-pixel); font-size: 0.78rem; color: var(--muted); }
+    .mac-dock-stage {
+      position: relative;
+      padding: 82px 12px 26px;
+      border-radius: 26px;
+      background:
+        radial-gradient(ellipse at 50% 100%, rgba(255, 255, 255, 0.14), transparent 68%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(0, 0, 0, 0.28) 100%);
+    }
     .mac-dock-scroller {
       position: relative; width: 100%; overflow-x: auto; overflow-y: visible;
-      padding: 76px 22px 18px; border-radius: 22px;
-      background: rgba(190, 195, 202, 0.82); border: 1px solid rgba(255, 255, 255, 0.72);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 14px 32px rgba(0, 0, 0, 0.45);
+      padding: 16px 24px 12px; border-radius: 22px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.68) 0%, rgba(214, 220, 228, 0.72) 48%, rgba(182, 189, 198, 0.78) 100%);
+      backdrop-filter: blur(22px) saturate(1.35);
+      -webkit-backdrop-filter: blur(22px) saturate(1.35);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.9),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.35),
+        0 18px 36px rgba(0, 0, 0, 0.48),
+        0 2px 6px rgba(0, 0, 0, 0.25);
       cursor: grab; user-select: none; scrollbar-width: none;
     }
     .mac-dock-scroller::-webkit-scrollbar { display: none; }
     .mac-dock-scroller.is-dragging { cursor: grabbing; }
     .mac-dock-row { display: flex; align-items: flex-end; gap: 12px; width: max-content; }
-    .mac-dock-sep { width: 1.5px; height: 46px; margin: 0 4px 18px; background: rgba(24, 26, 31, 0.28); flex: 0 0 auto; }
+    .mac-dock-sep {
+      width: 1.5px; height: 48px; margin: 0 6px 20px;
+      background: linear-gradient(180deg, transparent, rgba(24, 26, 31, 0.32) 30%, rgba(24, 26, 31, 0.32) 70%, transparent);
+      flex: 0 0 auto;
+    }
     .mac-app { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 0 0 auto; z-index: 1; }
     .mac-app:hover { z-index: 10; }
-    .mac-app-tip { position: absolute; top: -34px; left: 50%; transform: translate(-50%, 0); padding: 3px 9px; border-radius: 6px; background: rgba(20, 22, 26, 0.94); color: #ffffff; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif; font-size: 0.74rem; font-weight: 600; white-space: nowrap; opacity: 0; pointer-events: none; z-index: 20; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4); transition: opacity 0.14s ease, transform 0.12s ease; }
+    .mac-app-tip {
+      position: absolute; top: -36px; left: 50%; transform: translate(-50%, 0);
+      padding: 4px 10px; border-radius: 7px;
+      background: rgba(34, 37, 42, 0.92);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+      font-size: 0.74rem; font-weight: 600; white-space: nowrap;
+      opacity: 0; pointer-events: none; z-index: 20;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.42);
+      transition: opacity 0.14s ease, transform 0.12s ease;
+    }
     .mac-app:hover .mac-app-tip { opacity: 1; }
-    .mac-app-icon { width: 58px; height: 58px; border-radius: 14px; display: grid; place-items: center; box-shadow: 0 8px 16px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35); transition: transform 0.12s ease; pointer-events: none; }
-    .mac-app-name { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif; font-size: 0.7rem; color: #1f2329; max-width: 82px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mac-app-icon {
+      position: relative;
+      width: 58px; height: 58px; border-radius: 14px; display: grid; place-items: center;
+      overflow: hidden;
+      box-shadow: 0 9px 18px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+      transition: transform 0.12s ease; pointer-events: none;
+    }
+    .mac-app-icon::after {
+      content: ""; position: absolute; inset: 0; border-radius: inherit;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 48%);
+      pointer-events: none;
+    }
+    .mac-app-icon img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .mac-app-name {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+      font-size: 0.7rem; font-weight: 500; color: #1d2127;
+      max-width: 84px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
 
     [hidden] { display: none !important; }
 
@@ -456,8 +504,10 @@
         <span>Arrastra para moverte libremente · Bucle automático activo</span>
         <button class="chip-btn" type="button" id="dock-auto-btn">Pausar bucle</button>
       </div>
-      <div class="mac-dock-scroller" id="mac-dock-scroller" aria-label="Dock de herramientas">
-        <div class="mac-dock-row" id="mac-dock-row"></div>
+      <div class="mac-dock-stage">
+        <div class="mac-dock-scroller" id="mac-dock-scroller" aria-label="Dock de herramientas">
+          <div class="mac-dock-row" id="mac-dock-row"></div>
+        </div>
       </div>
       <div class="win-actions">
         <button class="chip-solid" type="button" data-route="trabajos">Ir a la galería →</button>
@@ -492,19 +542,19 @@
     ];
 
     const macApps = [
-      { name: "Photoshop", badge: "Ps", bg: "linear-gradient(180deg,#0f3554,#071a2b)", fg: "#31a8ff" },
-      { name: "InDesign", badge: "Id", bg: "linear-gradient(180deg,#520b2a,#2b0415)", fg: "#ff4b9f" },
-      { name: "Illustrator", badge: "Ai", bg: "linear-gradient(180deg,#4f2400,#2b1200)", fg: "#ff9a00" },
-      { name: "Audition", badge: "Au", bg: "linear-gradient(180deg,#0c3b36,#051f1c)", fg: "#34f5c5" },
-      { name: "Media Encoder", badge: "Me", bg: "linear-gradient(180deg,#2d1152,#16062b)", fg: "#b98eff" },
-      { name: "Premiere", badge: "Pr", bg: "linear-gradient(180deg,#291254,#14072e)", fg: "#9999ff" },
-      { name: "Canva", badge: "CNV", bg: "linear-gradient(180deg,#18b5d8,#6b3ce9)", fg: "#ffffff" },
-      { name: "Paquete Office", badge: "365", bg: "linear-gradient(180deg,#d83b01,#962400)", fg: "#ffffff" },
-      { name: "Hoja de cálculo de Google", badge: "⊞", bg: "linear-gradient(180deg,#26a65b,#15733c)", fg: "#ffffff" },
-      { name: "ChatGPT", badge: "GPT", bg: "linear-gradient(180deg,#1f2328,#0e1013)", fg: "#ffffff" },
-      { name: "Gemini", badge: "✦", bg: "linear-gradient(180deg,#1c4ea8,#4b2c99)", fg: "#dce8ff" },
-      { name: "Claude", badge: "C", bg: "linear-gradient(180deg,#d97757,#9c4d33)", fg: "#fff5f0" },
-      { name: "Magnific", badge: "MG", bg: "linear-gradient(180deg,#20242c,#0d1015)", fg: "#e2f1ff" }
+      { name: "Photoshop", img: "img/dock/photoshop.png", badge: "Ps", bg: "linear-gradient(180deg,#0f3554,#071a2b)", fg: "#31a8ff" },
+      { name: "InDesign", img: "img/dock/indesign.png", badge: "Id", bg: "linear-gradient(180deg,#520b2a,#2b0415)", fg: "#ff4b9f" },
+      { name: "Illustrator", img: "img/dock/illustrator.png", badge: "Ai", bg: "linear-gradient(180deg,#4f2400,#2b1200)", fg: "#ff9a00" },
+      { name: "Audition", img: "img/dock/audition.png", badge: "Au", bg: "linear-gradient(180deg,#0c3b36,#051f1c)", fg: "#34f5c5" },
+      { name: "Media Encoder", img: "img/dock/media-encoder.png", badge: "Me", bg: "linear-gradient(180deg,#2d1152,#16062b)", fg: "#b98eff" },
+      { name: "Premiere", img: "img/dock/premiere.png", badge: "Pr", bg: "linear-gradient(180deg,#291254,#14072e)", fg: "#9999ff" },
+      { name: "Canva", img: "img/dock/canva.png", badge: "CNV", bg: "linear-gradient(180deg,#18b5d8,#6b3ce9)", fg: "#ffffff" },
+      { name: "Paquete Office", img: "img/dock/office.png", badge: "365", bg: "linear-gradient(180deg,#d83b01,#962400)", fg: "#ffffff" },
+      { name: "Hoja de cálculo de Google", img: "img/dock/sheets.png", badge: "⊞", bg: "linear-gradient(180deg,#26a65b,#15733c)", fg: "#ffffff" },
+      { name: "ChatGPT", img: "img/dock/chatgpt.png", badge: "GPT", bg: "linear-gradient(180deg,#1f2328,#0e1013)", fg: "#ffffff" },
+      { name: "Gemini", img: "img/dock/gemini.png", badge: "✦", bg: "linear-gradient(180deg,#1c4ea8,#4b2c99)", fg: "#dce8ff" },
+      { name: "Claude", img: "img/dock/claude.png", badge: "C", bg: "linear-gradient(180deg,#d97757,#9c4d33)", fg: "#fff5f0" },
+      { name: "Magnific", img: "img/dock/magnific.png", badge: "MG", bg: "linear-gradient(180deg,#20242c,#0d1015)", fg: "#e2f1ff" }
     ];
 
     const projects = [
@@ -555,12 +605,13 @@
       const el = document.createElement("div");
       el.className = "mac-app";
       const fs = app.badge.length > 2 ? "15" : (app.badge.length === 1 ? "26" : "21");
+      const fallbackSvg = `<svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><text x="32" y="41" text-anchor="middle" fill="${app.fg}" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif" font-weight="800" font-size="${fs}">${app.badge}</text></svg>`;
       el.innerHTML = `
         <span class="mac-app-tip">${app.name}</span>
         <div class="mac-app-icon" style="background:${app.bg}">
-          <svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true">
-            <text x="32" y="41" text-anchor="middle" fill="${app.fg}" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif" font-weight="800" font-size="${fs}">${app.badge}</text>
-          </svg>
+          ${app.img
+            ? `<img src="${app.img}" alt="${app.name}" onerror="this.outerHTML=${JSON.stringify(fallbackSvg)}">`
+            : fallbackSvg}
         </div>
         <span class="mac-app-name">${app.name}</span>
       `;
@@ -592,10 +643,10 @@
         }
         const r = item.getBoundingClientRect();
         const dist = Math.abs(clientX - (r.left + r.width / 2));
-        const scale = dist < 110 ? 1 + (1 - dist / 110) * 0.55 : 1;
-        const lift = (scale - 1) * -28;
+        const scale = dist < 115 ? 1 + (1 - dist / 115) * 0.58 : 1;
+        const lift = (scale - 1) * -30;
         icon.style.transform = `translateY(${lift.toFixed(1)}px) scale(${scale.toFixed(3)})`;
-        if (tip) tip.style.transform = `translate(-50%, ${(lift - (scale - 1) * 32).toFixed(1)}px)`;
+        if (tip) tip.style.transform = `translate(-50%, ${(lift - (scale - 1) * 34).toFixed(1)}px)`;
       });
     }
 
