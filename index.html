@@ -911,6 +911,31 @@
     .cs-bg-graff svg { width: 100%; height: 100%; }
 
     .cs-header { position: relative; z-index: 4; padding: clamp(0.9rem, 2.5vw, 1.5rem) clamp(1.1rem, 3.2vw, 2.6rem) 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+    .cs-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.36rem 0.72rem;
+      font-family: var(--font-pixel);
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #e9fff1;
+      background: rgba(8, 22, 14, 0.86);
+      border: 1px solid var(--green);
+      border-radius: 2px;
+      box-shadow: 0 0 14px rgba(44, 255, 125, 0.25);
+      transition: transform 0.14s ease, background 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+      white-space: nowrap;
+    }
+    .cs-back-btn:hover,
+    .cs-back-btn:focus-visible {
+      background: var(--green);
+      color: #031107;
+      font-weight: 700;
+      transform: translateY(-1px);
+      box-shadow: 0 0 20px rgba(44, 255, 125, 0.6);
+    }
     .cs-kicker-wrap { display: inline-flex; flex-direction: column; align-items: flex-start; transform: rotate(-2deg); }
     .cs-kicker { font-family: var(--font-marker); font-size: clamp(1.25rem, 2.8vw, 2.15rem); letter-spacing: 0.04em; color: #f0fff5; text-transform: uppercase; line-height: 1; text-shadow: 0 0 12px rgba(44, 255, 125, 0.72), 0 3px 0 #073318; }
     .cs-underline { width: 108%; height: 10px; margin-top: -2px; color: var(--green); filter: drop-shadow(0 0 8px var(--green-glow)); }
@@ -1155,7 +1180,6 @@
       display: block;
       width: auto;
       height: auto;
-      /* 78% de la altura visible deja margen y conserva el A4 vertical */
       max-height: 78svh;
       max-width: min(100%, 55vw);
       object-fit: contain;
@@ -1477,11 +1501,14 @@
     </div>
 
     <div class="cs-header">
-      <div class="cs-kicker-wrap">
-        <span class="cs-kicker">CHARACTER SELECT</span>
-        <svg class="cs-underline" viewBox="0 0 320 12" fill="none" aria-hidden="true">
-          <path d="M2 7 C80 2, 220 3, 316 8" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
-        </svg>
+      <div style="display:flex; align-items:flex-start; gap:0.9rem; flex-wrap:wrap;">
+        <button class="cs-back-btn" type="button" data-close-modal aria-label="Volver atrás">← Volver</button>
+        <div class="cs-kicker-wrap">
+          <span class="cs-kicker">CHARACTER SELECT</span>
+          <svg class="cs-underline" viewBox="0 0 320 12" fill="none" aria-hidden="true">
+            <path d="M2 7 C80 2, 220 3, 316 8" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>
+        </div>
       </div>
       <span style="font-family:var(--font-pixel); font-size:0.82rem; color:var(--green);">SOBRE MÍ</span>
     </div>
@@ -1615,47 +1642,16 @@
   </div>
 
   <script>
-    // =========================================================================
-    // 1. TU PERSONAJE (guarda la imagen en mi-portfolio/img/pablo.png)
-    // =========================================================================
     const CHARACTER_IMG = "img/pablo.png";
 
     const rosterSlots = [
-      {
-        id: "locked-1", unlocked: false,
-        nameLine1: "BLOQUEADO", nameLine2: "SLOT 01",
-        tag: "EXPANSIÓN // BLOQUEADA", status: "PRÓXIMAMENTE",
-        bio: "Esta casilla sigue cerrada. Aquí podrían ir futuras facetas, colaboraciones o alter egos creativos."
-      },
-      {
-        id: "locked-2", unlocked: false,
-        nameLine1: "BLOQUEADO", nameLine2: "SLOT 02",
-        tag: "EXPANSIÓN // BLOQUEADA", status: "PRÓXIMAMENTE",
-        bio: "Aún no se ha desbloqueado este perfil. Pulsa en Pablo Monroy para volver a la ficha principal."
-      },
-      {
-        id: "pablo", unlocked: true,
-        nameLine1: "PABLO", nameLine2: "MONROY",
-        tag: "PERFIL // DISEÑO GRÁFICO", status: "MADRID",
-        bio: "Pablo Monroy es diseñador gráfico centrado en cartelería, editorial y vídeo. Mezcla estética urbana e impresión cuidada con cultura visual de videojuego para dar forma a posters y piezas en movimiento."
-      },
-      {
-        id: "mystery", unlocked: false, mystery: true,
-        nameLine1: "OCULTO", nameLine2: "???",
-        tag: "ARCHIVO // CONFIDENCIAL", status: "EN PROCESO",
-        bio: "Próximo proyecto o versión secreta en desarrollo. Vuelve más adelante cuando esté lista."
-      },
-      {
-        id: "locked-4", unlocked: false,
-        nameLine1: "BLOQUEADO", nameLine2: "SLOT 04",
-        tag: "EXPANSIÓN // BLOQUEADA", status: "PRÓXIMAMENTE",
-        bio: "Casilla reservada para el futuro archivo. Usa las flechas o pulsa el retrato central."
-      }
+      { id: "locked-1", unlocked: false, nameLine1: "BLOQUEADO", nameLine2: "SLOT 01", tag: "EXPANSIÓN // BLOQUEADA", status: "PRÓXIMAMENTE", bio: "Esta casilla sigue cerrada. Aquí podrían ir futuras facetas, colaboraciones o alter egos creativos." },
+      { id: "locked-2", unlocked: false, nameLine1: "BLOQUEADO", nameLine2: "SLOT 02", tag: "EXPANSIÓN // BLOQUEADA", status: "PRÓXIMAMENTE", bio: "Aún no se ha desbloqueado este perfil. Pulsa en Pablo Monroy para volver a la ficha principal." },
+      { id: "pablo", unlocked: true, nameLine1: "PABLO", nameLine2: "MONROY", tag: "PERFIL // DISEÑO GRÁFICO", status: "MADRID", bio: "Pablo Monroy es diseñador gráfico centrado en cartelería, editorial y vídeo. Mezcla estética urbana e impresión cuidada con cultura visual de videojuego para dar forma a posters y piezas en movimiento." },
+      { id: "mystery", unlocked: false, mystery: true, nameLine1: "OCULTO", nameLine2: "???", tag: "ARCHIVO // CONFIDENCIAL", status: "EN PROCESO", bio: "Próximo proyecto o versión secreta en desarrollo. Vuelve más adelante cuando esté lista." },
+      { id: "locked-4", unlocked: false, nameLine1: "BLOQUEADO", nameLine2: "SLOT 04", tag: "EXPANSIÓN // BLOQUEADA", status: "PRÓXIMAMENTE", bio: "Casilla reservada para el futuro archivo. Usa las flechas o pulsa el retrato central." }
     ];
 
-    // =========================================================================
-    // 2. EDITA TUS HERRAMIENTAS (nivel del 1 al 5)
-    // =========================================================================
     const toolsList = [
       { name: "Photoshop", cat: "Imagen", level: 5, note: "Posters, texturas, fotomontaje y acabado." },
       { name: "Illustrator", cat: "Vector", level: 5, note: "Tipografía, gráficos vectoriales y logos." },
@@ -1665,257 +1661,28 @@
       { name: "HTML / CSS / JS", cat: "Web", level: 3, note: "Portfolios interactivos y piezas digitales." }
     ];
 
-    // =========================================================================
-    // 3. EDITA TUS TRABAJOS (POSTERS o VIDEOS)
-    //    - cover: vista previa en la galería (imagen "img/..." o loop ligero "video/murk-loop.mp4").
-    //      Si lo dejas en "" y media[0] es un .mp4/.webm/.mov, usa media[0] en la galería.
-    //    - media: archivo completo al hacer clic (["video/murk.mp4"], ["img/poster.jpg"] o ["https://youtu.be/ID"])
-    //    - ratio: proporción inicial mientras carga (ej. "16 / 9", "1 / 1", "3 / 4")
-    // =========================================================================
     const projects = [
-      {
-        slug: "modo-sport",
-        title: "MODO SPORT",
-        category: "POSTERS",
-        year: "2026",
-        format: "Digital",
-        tools: "Photoshop",
-        ratio: "4 / 5",
-        art: 0,
-        label: "MODO SPORT",
-        desc: "Póster Modo Sport.",
-        cover: "img/Modo Sport.png",
-        media: ["img/Modo Sport.png"]
-      },
-      {
-        slug: "mvrk",
-        title: "MVRK",
-        category: "VIDEOS",
-        year: "2026",
-        format: "MP4",
-        tools: "Premiere",
-        ratio: "16 / 9",
-        art: 1,
-        label: "MVRK",
-        desc: "Aftermovie Mvrk @mvrkx1 Movistar Arena Madrid “ME FUI” 06/02/2026",
-        cover: "video/murk-loop.mp4",
-        media: ["video/murk.mp4"]
-      },
-      {
-        slug: "semprecor",
-        title: "SEMPRECOR",
-        category: "POSTERS",
-        year: "—",
-        format: "Imagen",
-        tools: "—",
-        ratio: "4 / 5",
-        art: 0,
-        label: "SEMPRECOR",
-        desc: "Proyecto Semprecor.",
-        cover: "img/SEMPRECOR.png",
-        media: ["img/SEMPRECOR.png"]
-      },
-      {
-        slug: "bon-7-4",
-        title: "Número 7 · Bon Calso",
-        category: "VIDEOS",
-        year: "2026",
-        format: "MP4",
-        tools: "Vídeo",
-        ratio: "16 / 9",
-        art: 1,
-        label: "Número 7 · Bon Calso",
-        desc: "Vídeo Número 7 · Bon Calso.",
-        cover: "video/bon7.4.mp4",
-        media: ["video/bon7.4.mp4"]
-      },
-      {
-        slug: "bella-vista",
-        title: "BELLA VISTA",
-        category: "POSTERS",
-        year: "—",
-        format: "Imagen",
-        tools: "—",
-        ratio: "4 / 5",
-        art: 0,
-        label: "BELLA VISTA",
-        desc: "Proyecto Bella Vista.",
-        cover: "img/Bella Vista.png",
-        media: ["img/Bella Vista.png"]
-      },
-      {
-        slug: "q1",
-        title: "Q1",
-        category: "POSTERS",
-        year: "—",
-        format: "Imagen",
-        tools: "—",
-        ratio: "4 / 5",
-        art: 0,
-        label: "Q1",
-        desc: "Proyecto Q1.",
-        cover: "img/q1.png",
-        media: ["img/q1.png"]
-      },
-      {
-        slug: "a0-blanco",
-        title: "A0 BLANCO",
-        category: "POSTERS",
-        year: "—",
-        format: "Imagen",
-        tools: "—",
-        ratio: "4 / 5",
-        art: 0,
-        label: "A0 BLANCO",
-        desc: "Proyecto A0 blanco.",
-        cover: "img/A0 blanco.png",
-        media: ["img/A0 blanco.png"]
-      },
-      {
-        slug: "a0-negro",
-        title: "A0 NEGRO",
-        category: "POSTERS",
-        year: "—",
-        format: "Imagen",
-        tools: "—",
-        ratio: "4 / 5",
-        art: 0,
-        label: "A0 NEGRO",
-        desc: "Proyecto A0 negro.",
-        cover: "img/A0 negro.png",
-        media: ["img/A0 negro.png"]
-      },
-      {
-        slug: "el-principe",
-        title: "EL PRINCIPE",
-        category: "POSTERS",
-        year: "—",
-        format: "Imagen",
-        tools: "—",
-        ratio: "4 / 5",
-        art: 0,
-        label: "EL PRINCIPE",
-        desc: "Proyecto El principe.",
-        cover: "img/el principe.png",
-        media: ["img/el principe.png"]
-      },
-      {
-        slug: "rolling",
-        title: "ROLLING",
-        category: "POSTERS",
-        year: "—",
-        format: "Imagen",
-        tools: "—",
-        ratio: "4 / 5",
-        art: 0,
-        label: "ROLLING",
-        desc: "Proyecto Rolling.",
-        cover: "img/rolling.png",
-        media: ["img/rolling.png"]
-      },
-      {
-        slug: "lls2",
-        title: "LLS2",
-        category: "POSTERS",
-        year: "—",
-        format: "Imagen",
-        tools: "—",
-        ratio: "4 / 5",
-        art: 0,
-        label: "LLS2",
-        desc: "Proyecto lls2.",
-        cover: "img/lls2.png",
-        media: ["img/lls2.png"]
-      },
-      {
-        slug: "lls",
-        title: "LLS",
-        category: "POSTERS",
-        year: "—",
-        format: "Imagen",
-        tools: "—",
-        ratio: "4 / 5",
-        art: 0,
-        label: "LLS",
-        desc: "Proyecto lls.",
-        cover: "img/lls.png",
-        media: ["img/lls.png"]
-      },
-      {
-        slug: "guxo",
-        title: "GUXO",
-        category: "POSTERS",
-        year: "—",
-        format: "Imagen",
-        tools: "—",
-        ratio: "4 / 5",
-        art: 0,
-        label: "GUXO",
-        desc: "Proyecto Guxo.",
-        cover: "img/guxo.png",
-        media: ["img/guxo.png"]
-      },
-      {
-        slug: "la-pantera",
-        title: "LA PANTERA",
-        category: "POSTERS",
-        year: "—",
-        format: "Imagen",
-        tools: "—",
-        ratio: "4 / 5",
-        art: 0,
-        label: "LA PANTERA",
-        desc: "Proyecto La Pantera.",
-        cover: "img/la pantera.png",
-        media: ["img/la pantera.png"]
-      },
-      {
-        slug: "la-pantera2",
-        title: "LA PANTERA 2",
-        category: "POSTERS",
-        year: "—",
-        format: "Imagen",
-        tools: "—",
-        ratio: "4 / 5",
-        art: 0,
-        label: "LA PANTERA 2",
-        desc: "Proyecto La Pantera 2.",
-        cover: "img/la pantera2.png",
-        media: ["img/la pantera2.png"]
-      },
-      {
-        slug: "lhaine",
-        title: "LHAINE",
-        category: "POSTERS",
-        year: "—",
-        format: "Imagen",
-        tools: "—",
-        ratio: "4 / 5",
-        art: 0,
-        label: "LHAINE",
-        desc: "Proyecto Lhaine.",
-        cover: "img/lhaine.png",
-        media: ["img/lhaine.png"]
-      },
-      {
-        slug: "elodiosiempregana",
-        title: "ELODIOSIEMPREGANA",
-        category: "POSTERS",
-        year: "—",
-        format: "Imagen",
-        tools: "—",
-        ratio: "4 / 5",
-        art: 0,
-        label: "ELODIOSIEMPREGANA",
-        desc: "Proyecto elodiosiempregana.",
-        cover: "img/elodiosiempregana.png",
-        media: ["img/elodiosiempregana.png"]
-      }
+      { slug: "modo-sport", title: "MODO SPORT", category: "POSTERS", year: "2026", format: "Digital", tools: "Photoshop", ratio: "4 / 5", art: 0, label: "MODO SPORT", desc: "Póster Modo Sport.", cover: "img/Modo Sport.png", media: ["img/Modo Sport.png"] },
+      { slug: "mvrk", title: "MVRK", category: "VIDEOS", year: "2026", format: "MP4", tools: "Premiere", ratio: "16 / 9", art: 1, label: "MVRK", desc: "Aftermovie Mvrk @mvrkx1 Movistar Arena Madrid “ME FUI” 06/02/2026", cover: "video/murk-loop.mp4", media: ["video/murk.mp4"] },
+      { slug: "semprecor", title: "SEMPRECOR", category: "POSTERS", year: "—", format: "Imagen", tools: "—", ratio: "4 / 5", art: 0, label: "SEMPRECOR", desc: "Proyecto Semprecor.", cover: "img/SEMPRECOR.png", media: ["img/SEMPRECOR.png"] },
+      { slug: "bon-7-4", title: "Número 7 · Bon Calso", category: "VIDEOS", year: "2026", format: "MP4", tools: "Vídeo", ratio: "16 / 9", art: 1, label: "Número 7 · Bon Calso", desc: "Vídeo Número 7 · Bon Calso.", cover: "video/bon7.4.mp4", media: ["video/bon7.4.mp4"] },
+      { slug: "bella-vista", title: "BELLA VISTA", category: "POSTERS", year: "—", format: "Imagen", tools: "—", ratio: "4 / 5", art: 0, label: "BELLA VISTA", desc: "Proyecto Bella Vista.", cover: "img/Bella Vista.png", media: ["img/Bella Vista.png"] },
+      { slug: "q1", title: "Q1", category: "POSTERS", year: "—", format: "Imagen", tools: "—", ratio: "4 / 5", art: 0, label: "Q1", desc: "Proyecto Q1.", cover: "img/q1.png", media: ["img/q1.png"] },
+      { slug: "a0-blanco", title: "A0 BLANCO", category: "POSTERS", year: "—", format: "Imagen", tools: "—", ratio: "4 / 5", art: 0, label: "A0 BLANCO", desc: "Proyecto A0 blanco.", cover: "img/A0 blanco.png", media: ["img/A0 blanco.png"] },
+      { slug: "a0-negro", title: "A0 NEGRO", category: "POSTERS", year: "—", format: "Imagen", tools: "—", ratio: "4 / 5", art: 0, label: "A0 NEGRO", desc: "Proyecto A0 negro.", cover: "img/A0 negro.png", media: ["img/A0 negro.png"] },
+      { slug: "el-principe", title: "EL PRINCIPE", category: "POSTERS", year: "—", format: "Imagen", tools: "—", ratio: "4 / 5", art: 0, label: "EL PRINCIPE", desc: "Proyecto El principe.", cover: "img/el principe.png", media: ["img/el principe.png"] },
+      { slug: "rolling", title: "ROLLING", category: "POSTERS", year: "—", format: "Imagen", tools: "—", ratio: "4 / 5", art: 0, label: "ROLLING", desc: "Proyecto Rolling.", cover: "img/rolling.png", media: ["img/rolling.png"] },
+      { slug: "lls2", title: "LLS2", category: "POSTERS", year: "—", format: "Imagen", tools: "—", ratio: "4 / 5", art: 0, label: "LLS2", desc: "Proyecto lls2.", cover: "img/lls2.png", media: ["img/lls2.png"] },
+      { slug: "lls", title: "LLS", category: "POSTERS", year: "—", format: "Imagen", tools: "—", ratio: "4 / 5", art: 0, label: "LLS", desc: "Proyecto lls.", cover: "img/lls.png", media: ["img/lls.png"] },
+      { slug: "guxo", title: "GUXO", category: "POSTERS", year: "—", format: "Imagen", tools: "—", ratio: "4 / 5", art: 0, label: "GUXO", desc: "Proyecto Guxo.", cover: "img/guxo.png", media: ["img/guxo.png"] },
+      { slug: "la-pantera", title: "LA PANTERA", category: "POSTERS", year: "—", format: "Imagen", tools: "—", ratio: "4 / 5", art: 0, label: "LA PANTERA", desc: "Proyecto La Pantera.", cover: "img/la pantera.png", media: ["img/la pantera.png"] },
+      { slug: "la-pantera2", title: "LA PANTERA 2", category: "POSTERS", year: "—", format: "Imagen", tools: "—", ratio: "4 / 5", art: 0, label: "LA PANTERA 2", desc: "Proyecto La Pantera 2.", cover: "img/la pantera2.png", media: ["img/la pantera2.png"] },
+      { slug: "lhaine", title: "LHAINE", category: "POSTERS", year: "—", format: "Imagen", tools: "—", ratio: "4 / 5", art: 0, label: "LHAINE", desc: "Proyecto Lhaine.", cover: "img/lhaine.png", media: ["img/lhaine.png"] },
+      { slug: "elodiosiempregana", title: "ELODIOSIEMPREGANA", category: "POSTERS", year: "—", format: "Imagen", tools: "—", ratio: "4 / 5", art: 0, label: "ELODIOSIEMPREGANA", desc: "Proyecto elodiosiempregana.", cover: "img/elodiosiempregana.png", media: ["img/elodiosiempregana.png"] }
     ];
 
     const EMAIL = "hola@pablomonroy.com";
 
-    // Referencias DOM
     const html = document.documentElement;
     const body = document.body;
     const startScreen = document.getElementById("start-screen");
@@ -1958,72 +1725,29 @@
     let rebalanceTimer = null;
 
     const pad = (n) => String(n).padStart(2, "0");
-
-    function toYouTubeEmbed(url) {
+    const toYouTubeEmbed = (url) => {
       const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
       return m ? `https://www.youtube.com/embed/${m[1]}` : null;
-    }
-
-    function isVideoFile(url) {
-      return /\.(mp4|webm|mov)(\?.*)?$/i.test(url);
-    }
-
-    function parseRatio(ratioStr) {
+    };
+    const isVideoFile = (url) => /\.(mp4|webm|mov)(\?.*)?$/i.test(url);
+    const parseRatio = (ratioStr) => {
       const parts = String(ratioStr || "1 / 1").split("/").map((v) => parseFloat(v.trim()));
-      if (parts.length === 2 && parts[0] > 0 && parts[1] > 0) return parts[1] / parts[0];
-      return 1;
-    }
+      return (parts.length === 2 && parts[0] > 0 && parts[1] > 0) ? parts[1] / parts[0] : 1;
+    };
+    const isGalleryActive = () => !galleryView.hidden && startScreen.hidden && projectView.hidden && aboutModal.hidden && toolsModal.hidden && contactModal.hidden;
 
-    function isGalleryActive() {
-      return !galleryView.hidden && startScreen.hidden && projectView.hidden &&
-             aboutModal.hidden && toolsModal.hidden && contactModal.hidden;
-    }
-
-    // =========================================================================
-    // ARTE GRÁFICO DE MUESTRA (SVG VARIADO EN PROPORCIONES)
-    // =========================================================================
     function createMockSvg(p, idx, idPrefix = "t") {
       const [rw, rh] = (p.ratio || "1 / 1").split("/").map((n) => parseFloat(n.trim()) || 1);
-      const W = 400;
-      const H = Math.round((W * rh) / rw);
-      const num = pad(idx + 1);
-      const uid = `${idPrefix}-${idx}`;
-      const s = p.art % 16;
-
-      let bodySvg = "";
-      switch (s) {
-        case 0:
-          bodySvg = `
-            <rect width="${W}" height="${H}" fill="#050b07"/>
-            <text x="${W/2}" y="${H*0.84}" text-anchor="middle" fill="#e8fff0" font-family="Impact, Arial Black, sans-serif" font-size="${H*0.92}" transform="translate(${W/2},0) scale(0.76,1) translate(${-W/2},0)">${p.label}</text>
-            <rect x="0" y="${H*0.49}" width="${W}" height="4" fill="#2cff7d"/>
-          `;
-          break;
-        case 1:
-          bodySvg = `
-            <defs><radialGradient id="g-${uid}" cx="50%" cy="55%" r="55%"><stop offset="0%" stop-color="#2cff7d" stop-opacity="0.45"/><stop offset="100%" stop-color="#041209"/></radialGradient></defs>
-            <rect width="${W}" height="${H}" fill="url(#g-${uid})"/>
-            <circle cx="95" cy="${H*0.42}" r="22" fill="#b8ffd5"/><rect x="78" y="${H*0.49}" width="34" height="${H*0.26}" rx="12" fill="#b8ffd5"/>
-            <circle cx="170" cy="${H*0.34}" r="24" fill="#2cff7d"/><rect x="150" y="${H*0.42}" width="40" height="${H*0.33}" rx="14" fill="#2cff7d"/>
-            <circle cx="245" cy="${H*0.45}" r="20" fill="#e8fff0"/><rect x="228" y="${H*0.52}" width="34" height="${H*0.23}" rx="12" fill="#e8fff0"/>
-            <circle cx="315" cy="${H*0.58}" r="18" fill="#18d864"/><rect x="298" y="${H*0.64}" width="34" height="${H*0.11}" rx="10" fill="#18d864"/>
-            <text x="20" y="${H-18}" fill="#e8fff0" font-family="monospace" font-size="14">${num} / ${p.label}</text>
-          `;
-          break;
-        default:
-          bodySvg = `<rect width="${W}" height="${H}" fill="#08120c"/>`;
-      }
-
+      const W = 400, H = Math.round((W * rh) / rw), num = pad(idx + 1), uid = `${idPrefix}-${idx}`, s = p.art % 16;
+      let bodySvg = `<rect width="${W}" height="${H}" fill="#08120c"/>`;
+      if (s === 0) bodySvg = `<rect width="${W}" height="${H}" fill="#050b07"/><text x="${W/2}" y="${H*0.84}" text-anchor="middle" fill="#e8fff0" font-family="Impact, Arial Black, sans-serif" font-size="${H*0.92}" transform="translate(${W/2},0) scale(0.76,1) translate(${-W/2},0)">${p.label}</text><rect x="0" y="${H*0.49}" width="${W}" height="4" fill="#2cff7d"/>`;
+      else if (s === 1) bodySvg = `<defs><radialGradient id="g-${uid}" cx="50%" cy="55%" r="55%"><stop offset="0%" stop-color="#2cff7d" stop-opacity="0.45"/><stop offset="100%" stop-color="#041209"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#g-${uid})"/><text x="20" y="${H-18}" fill="#e8fff0" font-family="monospace" font-size="14">${num} / ${p.label}</text>`;
       return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${bodySvg}</svg>`;
     }
 
-    // =========================================================================
-    // RENDER MASONRY (entre 2 y 6 columnas + vídeos locales en bucle)
-    // =========================================================================
     function syncSliderUI() {
       const lim = getLimits();
-      colsSlider.min = String(lim.min);
-      colsSlider.max = String(lim.max);
+      colsSlider.min = String(lim.min); colsSlider.max = String(lim.max);
       currentCols = Math.min(lim.max, Math.max(lim.min, currentCols));
       colsSlider.value = String(lim.min + lim.max - currentCols);
       colsReadout.textContent = `${currentCols} col.`;
@@ -2042,261 +1766,117 @@
 
     function buildTile(p, idx) {
       const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "tile";
+      btn.type = "button"; btn.className = "tile";
       btn.setAttribute("aria-label", `Abrir ${p.title}`);
       btn.addEventListener("click", () => openProject(p.slug));
 
-      const videoSrc = (p.cover && isVideoFile(p.cover))
-        ? p.cover
-        : (!p.cover && p.media && p.media.length > 0 && isVideoFile(p.media[0]) ? p.media[0] : "");
-
+      const videoSrc = (p.cover && isVideoFile(p.cover)) ? p.cover : (!p.cover && p.media && p.media.length > 0 && isVideoFile(p.media[0]) ? p.media[0] : "");
       if (videoSrc) {
         const video = document.createElement("video");
-        video.muted = true;
-        video.defaultMuted = true;
-        video.loop = true;
-        video.autoplay = true;
-        video.playsInline = true;
+        video.muted = video.defaultMuted = video.loop = video.autoplay = video.playsInline = true;
         video.preload = "metadata";
-        video.setAttribute("muted", "");
-        video.setAttribute("playsinline", "");
-        video.setAttribute("autoplay", "");
-        video.setAttribute("loop", "");
-        if (!p._natRatio) {
-          video.style.aspectRatio = p.ratio || "16 / 9";
-          video.style.objectFit = "cover";
-        }
+        if (!p._natRatio) { video.style.aspectRatio = p.ratio || "16 / 9"; video.style.objectFit = "cover"; }
         video.addEventListener("loadedmetadata", () => {
           if (video.videoWidth > 0 && video.videoHeight > 0) {
-            video.style.aspectRatio = "";
-            video.style.objectFit = "";
+            video.style.aspectRatio = video.style.objectFit = "";
             const nr = video.videoHeight / video.videoWidth;
-            if (!p._natRatio || Math.abs(p._natRatio - nr) > 0.05) {
-              p._natRatio = nr;
-              scheduleRebalance();
-            }
+            if (!p._natRatio || Math.abs(p._natRatio - nr) > 0.05) { p._natRatio = nr; scheduleRebalance(); }
           }
         });
         video.addEventListener("error", () => {
-          console.warn(`No se pudo cargar el vídeo: ${videoSrc}`);
           video.remove();
-          const wrap = document.createElement("div");
-          wrap.className = "tile-svg-wrap";
-          wrap.style.aspectRatio = p.ratio || "16 / 9";
-          wrap.innerHTML = createMockSvg(p, idx, "tile");
-          btn.prepend(wrap);
+          const wrap = document.createElement("div"); wrap.className = "tile-svg-wrap"; wrap.style.aspectRatio = p.ratio || "16 / 9";
+          wrap.innerHTML = createMockSvg(p, idx, "tile"); btn.prepend(wrap);
         });
-        video.src = videoSrc;
-        btn.appendChild(video);
+        video.src = videoSrc; btn.appendChild(video);
       } else if (p.cover) {
-        const img = document.createElement("img");
-        img.src = p.cover;
-        img.alt = p.title;
-        img.loading = "lazy";
+        const img = document.createElement("img"); img.src = p.cover; img.alt = p.title; img.loading = "lazy";
         img.addEventListener("load", () => {
           if (img.naturalWidth > 0 && img.naturalHeight > 0) {
             const nr = img.naturalHeight / img.naturalWidth;
-            if (!p._natRatio || Math.abs(p._natRatio - nr) > 0.05) {
-              p._natRatio = nr;
-              scheduleRebalance();
-            }
+            if (!p._natRatio || Math.abs(p._natRatio - nr) > 0.05) { p._natRatio = nr; scheduleRebalance(); }
           }
         });
         btn.appendChild(img);
       } else {
-        const wrap = document.createElement("div");
-        wrap.className = "tile-svg-wrap";
-        wrap.style.aspectRatio = p.ratio || "1 / 1";
-        wrap.innerHTML = createMockSvg(p, idx, "tile");
-        btn.appendChild(wrap);
+        const wrap = document.createElement("div"); wrap.className = "tile-svg-wrap"; wrap.style.aspectRatio = p.ratio || "1 / 1";
+        wrap.innerHTML = createMockSvg(p, idx, "tile"); btn.appendChild(wrap);
       }
 
       if (p.category === "VIDEOS") {
-        const badge = document.createElement("span");
-        badge.className = "video-badge";
-        badge.innerHTML = `<span class="rec-dot"></span>VIDEO`;
-        btn.appendChild(badge);
+        const badge = document.createElement("span"); badge.className = "video-badge";
+        badge.innerHTML = `<span class="rec-dot"></span>VIDEO`; btn.appendChild(badge);
       }
 
-      const ov = document.createElement("div");
-      ov.className = "tile-overlay";
-      const ovMeta = document.createElement("span");
-      ovMeta.className = "tile-ov-meta";
-      ovMeta.textContent = `${pad(idx + 1)} / ${p.category} · ${p.year}`;
-      const ovTitle = document.createElement("span");
-      ovTitle.className = "tile-ov-title";
-      ovTitle.textContent = p.title;
-      ov.append(ovMeta, ovTitle);
+      const ov = document.createElement("div"); ov.className = "tile-overlay";
+      ov.innerHTML = `<span class="tile-ov-meta">${pad(idx + 1)} / ${p.category} · ${p.year}</span><span class="tile-ov-title">${p.title}</span>`;
       btn.appendChild(ov);
-
       return btn;
     }
 
     function renderMasonry() {
       syncSliderUI();
       const q = searchTerm.trim().toLowerCase();
-      filtered = projects.filter((p) => {
-        const matchCat = activeFilter === "Todos" || p.category === activeFilter;
-        const matchQ = !q ||
-          p.title.toLowerCase().includes(q) ||
-          p.category.toLowerCase().includes(q) ||
-          p.format.toLowerCase().includes(q) ||
-          p.year.toLowerCase().includes(q);
-        return matchCat && matchQ;
-      });
-
+      filtered = projects.filter((p) => (activeFilter === "Todos" || p.category === activeFilter) && (!q || p.title.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.format.toLowerCase().includes(q) || p.year.toLowerCase().includes(q)));
       workCount.textContent = `(${pad(filtered.length)})`;
       masonryGrid.innerHTML = "";
-
-      if (filtered.length === 0) {
-        worksEmpty.hidden = false;
-        return;
-      }
+      if (filtered.length === 0) { worksEmpty.hidden = false; return; }
       worksEmpty.hidden = true;
+      masonryGrid.style.setProperty("--gap", `${currentCols >= 6 ? 6 : 8}px`);
 
-      const gap = currentCols >= 6 ? 6 : 8;
-      masonryGrid.style.setProperty("--gap", `${gap}px`);
-
-      const colEls = [];
-      const colHeights = [];
-      for (let i = 0; i < currentCols; i++) {
-        const col = document.createElement("div");
-        col.className = "masonry-col";
-        colEls.push(col);
-        colHeights.push(0);
-        masonryGrid.appendChild(col);
-      }
-
+      const colEls = Array.from({ length: currentCols }, () => { const c = document.createElement("div"); c.className = "masonry-col"; masonryGrid.appendChild(c); return c; });
+      const colHeights = new Array(currentCols).fill(0);
       filtered.forEach((p, idx) => {
-        let targetCol = 0;
-        for (let i = 1; i < colHeights.length; i++) {
-          if (colHeights[i] < colHeights[targetCol]) targetCol = i;
-        }
-        colEls[targetCol].appendChild(buildTile(p, idx));
-        const r = p._natRatio || parseRatio(p.ratio);
-        colHeights[targetCol] += r + 0.04;
+        let target = 0;
+        for (let i = 1; i < colHeights.length; i++) if (colHeights[i] < colHeights[target]) target = i;
+        colEls[target].appendChild(buildTile(p, idx));
+        colHeights[target] += (p._natRatio || parseRatio(p.ratio)) + 0.04;
       });
-
-      if (isGalleryActive()) {
-        masonryGrid.querySelectorAll("video").forEach((v) => v.play().catch(() => {}));
-      }
+      if (isGalleryActive()) masonryGrid.querySelectorAll("video").forEach((v) => v.play().catch(() => {}));
     }
 
-    function scheduleRebalance() {
-      clearTimeout(rebalanceTimer);
-      rebalanceTimer = setTimeout(() => {
-        if (!galleryView.hidden) renderMasonry();
-      }, 120);
-    }
+    function scheduleRebalance() { clearTimeout(rebalanceTimer); rebalanceTimer = setTimeout(() => { if (!galleryView.hidden) renderMasonry(); }, 120); }
 
     colsSlider.addEventListener("input", () => {
-      const lim = getLimits();
-      const target = Math.min(lim.max, Math.max(lim.min, Math.round(lim.min + lim.max - Number(colsSlider.value))));
-      if (target !== currentCols) {
-        currentCols = target;
-        renderMasonry();
-        syncColsUrl();
-      }
+      const lim = getLimits(), target = Math.min(lim.max, Math.max(lim.min, Math.round(lim.min + lim.max - Number(colsSlider.value))));
+      if (target !== currentCols) { currentCols = target; renderMasonry(); syncColsUrl(); }
     });
+    document.getElementById("size-dec").addEventListener("click", () => { currentCols = Math.min(getLimits().max, currentCols + 1); renderMasonry(); syncColsUrl(); });
+    document.getElementById("size-inc").addEventListener("click", () => { currentCols = Math.max(getLimits().min, currentCols - 1); renderMasonry(); syncColsUrl(); });
+    colsReadout.addEventListener("click", () => { currentCols = getLimits().def; renderMasonry(); syncColsUrl(); });
+    searchInput.addEventListener("input", (e) => { searchTerm = e.target.value; renderMasonry(); });
 
-    document.getElementById("size-dec").addEventListener("click", () => {
-      const lim = getLimits();
-      currentCols = Math.min(lim.max, currentCols + 1);
-      renderMasonry();
-      syncColsUrl();
-    });
-
-    document.getElementById("size-inc").addEventListener("click", () => {
-      const lim = getLimits();
-      currentCols = Math.max(lim.min, currentCols - 1);
-      renderMasonry();
-      syncColsUrl();
-    });
-
-    colsReadout.addEventListener("click", () => {
-      currentCols = getLimits().def;
-      renderMasonry();
-      syncColsUrl();
-    });
-
-    searchInput.addEventListener("input", (e) => {
-      searchTerm = e.target.value;
-      renderMasonry();
-    });
-
-    // =========================================================================
-    // CHARACTER SELECT (SOBRE MÍ)
-    // =========================================================================
-    const csCharImg = document.getElementById("cs-char-img");
-    const csCharFallback = document.getElementById("cs-char-fallback");
-    const csSlotsWrap = document.getElementById("cs-slots");
-    const csBioCard = document.getElementById("cs-bio-card");
-    const csNameBox = document.getElementById("cs-name");
-    const csGraffSvg = document.getElementById("cs-graff-svg");
-    const csGraffFallback = document.getElementById("cs-graff-fallback");
-    const csSprayLine1 = document.getElementById("cs-spray-line1");
-    const csSprayLine2 = document.getElementById("cs-spray-line2");
-
+    const csCharImg = document.getElementById("cs-char-img"), csCharFallback = document.getElementById("cs-char-fallback"), csSlotsWrap = document.getElementById("cs-slots"), csBioCard = document.getElementById("cs-bio-card"), csNameBox = document.getElementById("cs-name"), csGraffSvg = document.getElementById("cs-graff-svg"), csGraffFallback = document.getElementById("cs-graff-fallback"), csSprayLine1 = document.getElementById("cs-spray-line1"), csSprayLine2 = document.getElementById("cs-spray-line2");
     let charImgLoaded = true;
     csCharImg.addEventListener("error", () => { charImgLoaded = false; csCharImg.hidden = true; csCharFallback.hidden = false; });
     csCharImg.addEventListener("load", () => { charImgLoaded = true; csCharImg.hidden = false; csCharFallback.hidden = true; });
     csCharImg.src = CHARACTER_IMG;
 
-    const sketchFrameSVG = `
-      <svg class="cs-sketch-frame" viewBox="0 0 100 120" preserveAspectRatio="none" fill="none" aria-hidden="true">
-        <path d="M5 10 L96 7 L93 111 L7 114 Z" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/>
-        <path d="M1 14 L98 12 M92 2 L95 118 M2 108 L99 106 M10 1 L8 119" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-      </svg>
-    `;
+    const sketchFrameSVG = `<svg class="cs-sketch-frame" viewBox="0 0 100 120" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M5 10 L96 7 L93 111 L7 114 Z" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><path d="M1 14 L98 12 M92 2 L95 118 M2 108 L99 106 M10 1 L8 119" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
     const silhouetteSVG = `<svg class="cs-silhouette" viewBox="0 0 64 72" fill="currentColor" aria-hidden="true"><circle cx="32" cy="22" r="14"/><path d="M6 72 C6 48, 18 39, 32 39 C46 39, 58 48, 58 72 Z"/></svg>`;
     const lockSVG = `<svg class="cs-lock" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 10V7a5 5 0 1 1 10 0v3h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h1zm2 0h6V7a3 3 0 0 0-6 0v3z"/></svg>`;
 
     function renderCharacterSelect() {
       csSlotsWrap.innerHTML = "";
       rosterSlots.forEach((slot, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
+        const btn = document.createElement("button"); btn.type = "button";
         btn.className = `cs-slot${idx === selectedSlotIdx ? " active" : ""}${slot.mystery ? " is-mystery" : ""}`;
         btn.setAttribute("aria-label", slot.unlocked ? "Pablo Monroy" : `Casilla bloqueada ${idx + 1}`);
         btn.setAttribute("aria-pressed", String(idx === selectedSlotIdx));
-
-        const inner = document.createElement("div");
-        inner.className = "cs-slot-inner";
+        const inner = document.createElement("div"); inner.className = "cs-slot-inner";
         if (slot.unlocked) {
-          const thumb = document.createElement("img");
-          thumb.className = "cs-slot-portrait";
-          thumb.src = CHARACTER_IMG;
-          thumb.alt = "Pablo Monroy";
-          thumb.addEventListener("error", () => {
-            thumb.remove();
-            const fallback = document.createElement("span");
-            fallback.className = "cs-slot-initials";
-            fallback.textContent = "PM";
-            inner.appendChild(fallback);
-          });
+          const thumb = document.createElement("img"); thumb.className = "cs-slot-portrait"; thumb.src = CHARACTER_IMG; thumb.alt = "Pablo Monroy";
+          thumb.addEventListener("error", () => { thumb.remove(); const f = document.createElement("span"); f.className = "cs-slot-initials"; f.textContent = "PM"; inner.appendChild(f); });
           inner.appendChild(thumb);
-        } else {
-          inner.innerHTML = silhouetteSVG + (slot.mystery ? "" : lockSVG);
-        }
-
-        btn.innerHTML = sketchFrameSVG;
-        btn.prepend(inner);
+        } else inner.innerHTML = silhouetteSVG + (slot.mystery ? "" : lockSVG);
+        btn.innerHTML = sketchFrameSVG; btn.prepend(inner);
         btn.addEventListener("click", () => selectRosterSlot(idx));
         csSlotsWrap.appendChild(btn);
       });
-
       const current = rosterSlots[selectedSlotIdx];
       csNameBox.setAttribute("aria-label", `${current.nameLine1} ${current.nameLine2}`);
-      if (current.id === "pablo") {
-        csGraffSvg.style.display = "block";
-        csGraffFallback.hidden = true;
-      } else {
-        csGraffSvg.style.display = "none";
-        csSprayLine1.textContent = current.nameLine1;
-        csSprayLine2.textContent = current.nameLine2;
-        csGraffFallback.hidden = false;
-      }
+      if (current.id === "pablo") { csGraffSvg.style.display = "block"; csGraffFallback.hidden = true; }
+      else { csGraffSvg.style.display = "none"; csSprayLine1.textContent = current.nameLine1; csSprayLine2.textContent = current.nameLine2; csGraffFallback.hidden = false; }
       document.getElementById("cs-bio-label").textContent = current.tag;
       document.getElementById("cs-bio-status").textContent = current.status;
       document.getElementById("cs-bio-text").textContent = current.bio;
@@ -2306,330 +1886,108 @@
     function selectRosterSlot(idx) {
       selectedSlotIdx = (idx + rosterSlots.length) % rosterSlots.length;
       renderCharacterSelect();
-      if (!rosterSlots[selectedSlotIdx].unlocked) {
-        csBioCard.classList.remove("is-shake");
-        void csBioCard.offsetWidth;
-        csBioCard.classList.add("is-shake");
-      }
+      if (!rosterSlots[selectedSlotIdx].unlocked) { csBioCard.classList.remove("is-shake"); void csBioCard.offsetWidth; csBioCard.classList.add("is-shake"); }
     }
-
     document.getElementById("cs-prev").addEventListener("click", () => selectRosterSlot(selectedSlotIdx - 1));
     document.getElementById("cs-next").addEventListener("click", () => selectRosterSlot(selectedSlotIdx + 1));
 
-    // =========================================================================
-    // CANVAS: TERRENO WIREFRAME VERDE + ESTRELLAS
-    // =========================================================================
-    const ctx = canvas.getContext("2d");
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const ctx = canvas.getContext("2d"), reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let cw = 0, ch = 0, animId = null, mouseNX = 0, stars = [];
-
-    function initStars() {
-      stars = Array.from({ length: 78 }, () => ({
-        x: Math.random(), y: Math.random() * 0.62, r: Math.random() * 1.45 + 0.4,
-        phase: Math.random() * Math.PI * 2, speed: 0.8 + Math.random() * 1.6
-      }));
-    }
-
-    function resizeCanvas() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      cw = window.innerWidth; ch = window.innerHeight;
-      canvas.width = Math.floor(cw * dpr); canvas.height = Math.floor(ch * dpr);
-      canvas.style.width = `${cw}px`; canvas.style.height = `${ch}px`;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      drawWireframe(performance.now() * 0.001);
-    }
-
-    function terrainHeight(wx, wz, t) {
-      const ridgeLeft = Math.exp(-Math.pow((wx + 5.8) / 3.1, 2)) * 2.55;
-      const ridgeRight = Math.exp(-Math.pow((wx - 6.0) / 3.4, 2)) * 2.85;
-      const waves = Math.sin(wx * 0.48 + t * 0.55) * Math.cos(wz * 0.36 - t * 0.35) * 1.25 +
-                    Math.sin(wx * 0.9 - wz * 0.25 + t * 0.42) * 0.55;
-      return waves + ridgeLeft + ridgeRight - 1.15;
-    }
-
-    function projectPoint(wx, wy, wz) {
-      const fov = Math.min(cw, ch) * 0.92;
-      const scale = fov / Math.max(0.8, wz + 3.6);
-      return { x: cw * 0.5 + (wx - mouseNX * 0.7) * scale, y: ch * 0.58 - (wy - 2.35) * scale };
-    }
-
+    const initStars = () => { stars = Array.from({ length: 78 }, () => ({ x: Math.random(), y: Math.random() * 0.62, r: Math.random() * 1.45 + 0.4, phase: Math.random() * Math.PI * 2, speed: 0.8 + Math.random() * 1.6 })); };
+    const terrainHeight = (wx, wz, t) => Math.sin(wx * 0.48 + t * 0.55) * Math.cos(wz * 0.36 - t * 0.35) * 1.25 + Math.sin(wx * 0.9 - wz * 0.25 + t * 0.42) * 0.55 + Math.exp(-Math.pow((wx + 5.8) / 3.1, 2)) * 2.55 + Math.exp(-Math.pow((wx - 6.0) / 3.4, 2)) * 2.85 - 1.15;
+    const projectPoint = (wx, wy, wz) => { const fov = Math.min(cw, ch) * 0.92, scale = fov / Math.max(0.8, wz + 3.6); return { x: cw * 0.5 + (wx - mouseNX * 0.7) * scale, y: ch * 0.58 - (wy - 2.35) * scale }; };
     function drawWireframe(t) {
       ctx.clearRect(0, 0, cw, ch);
-      for (const s of stars) {
-        const alpha = 0.28 + 0.52 * Math.abs(Math.sin(t * s.speed + s.phase));
-        ctx.fillStyle = `rgba(198, 255, 220, ${alpha.toFixed(2)})`;
-        ctx.fillRect(s.x * cw, s.y * ch, s.r, s.r);
-      }
+      for (const s of stars) { const alpha = 0.28 + 0.52 * Math.abs(Math.sin(t * s.speed + s.phase)); ctx.fillStyle = `rgba(198, 255, 220, ${alpha.toFixed(2)})`; ctx.fillRect(s.x * cw, s.y * ch, s.r, s.r); }
       const xCount = 40, zCount = 26, pts = [];
-      for (let zi = 0; zi <= zCount; zi++) {
-        const row = []; const wz = 0.8 + (zi / zCount) * 17.2;
-        for (let xi = 0; xi <= xCount; xi++) {
-          const wx = -11 + (xi / xCount) * 22;
-          row.push(projectPoint(wx, terrainHeight(wx, wz, t), wz));
-        }
-        pts.push(row);
-      }
+      for (let zi = 0; zi <= zCount; zi++) { const row = [], wz = 0.8 + (zi / zCount) * 17.2; for (let xi = 0; xi <= xCount; xi++) { const wx = -11 + (xi / xCount) * 22; row.push(projectPoint(wx, terrainHeight(wx, wz, t), wz)); } pts.push(row); }
       ctx.lineWidth = 1;
-      for (let zi = 0; zi <= zCount; zi++) {
-        ctx.strokeStyle = `rgba(44, 255, 125, ${(0.14 + (1 - zi / zCount) * 0.52).toFixed(2)})`;
-        ctx.beginPath();
-        for (let xi = 0; xi <= xCount; xi++) {
-          const p = pts[zi][xi];
-          if (xi === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
-        }
-        ctx.stroke();
-      }
-      for (let xi = 0; xi <= xCount; xi++) {
-        ctx.strokeStyle = "rgba(44, 255, 125, 0.34)";
-        ctx.beginPath();
-        for (let zi = 0; zi <= zCount; zi++) {
-          const p = pts[zi][xi];
-          if (zi === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
-        }
-        ctx.stroke();
-      }
+      for (let zi = 0; zi <= zCount; zi++) { ctx.strokeStyle = `rgba(44, 255, 125, ${(0.14 + (1 - zi / zCount) * 0.52).toFixed(2)})`; ctx.beginPath(); pts[zi].forEach((p, xi) => xi === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)); ctx.stroke(); }
+      for (let xi = 0; xi <= xCount; xi++) { ctx.strokeStyle = "rgba(44, 255, 125, 0.34)"; ctx.beginPath(); for (let zi = 0; zi <= zCount; zi++) { const p = pts[zi][xi]; zi === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y); } ctx.stroke(); }
     }
+    function resizeCanvas() { const dpr = Math.min(window.devicePixelRatio || 1, 2); cw = window.innerWidth; ch = window.innerHeight; canvas.width = Math.floor(cw * dpr); canvas.height = Math.floor(ch * dpr); canvas.style.width = `${cw}px`; canvas.style.height = `${ch}px`; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); drawWireframe(performance.now() * 0.001); }
+    function animateCanvas(now) { if (startScreen.hidden || reduceMotion) { animId = null; return; } drawWireframe(now * 0.001); animId = requestAnimationFrame(animateCanvas); }
+    const startCanvasLoop = () => { if (reduceMotion) { drawWireframe(0.5); return; } if (!animId && !startScreen.hidden) animId = requestAnimationFrame(animateCanvas); };
+    const stopCanvasLoop = () => { if (animId) { cancelAnimationFrame(animId); animId = null; } };
+    window.addEventListener("pointermove", (e) => { if (!startScreen.hidden) mouseNX = (e.clientX / Math.max(1, cw) - 0.5) * 1.1; }, { passive: true });
+    window.addEventListener("resize", () => { resizeCanvas(); const lim = getLimits(); if (currentCols > lim.max || currentCols < lim.min) { currentCols = lim.def; renderMasonry(); } else syncSliderUI(); });
 
-    function animateCanvas(now) {
-      if (startScreen.hidden || reduceMotion) { animId = null; return; }
-      drawWireframe(now * 0.001);
-      animId = requestAnimationFrame(animateCanvas);
-    }
-
-    function startCanvasLoop() {
-      if (reduceMotion) { drawWireframe(0.5); return; }
-      if (!animId && !startScreen.hidden) animId = requestAnimationFrame(animateCanvas);
-    }
-
-    function stopCanvasLoop() {
-      if (animId) { cancelAnimationFrame(animId); animId = null; }
-    }
-
-    window.addEventListener("pointermove", (e) => {
-      if (!startScreen.hidden) mouseNX = (e.clientX / Math.max(1, cw) - 0.5) * 1.1;
-    }, { passive: true });
-
-    window.addEventListener("resize", () => {
-      resizeCanvas();
-      const lim = getLimits();
-      if (currentCols > lim.max || currentCols < lim.min) {
-        currentCols = lim.def;
-        renderMasonry();
-      } else {
-        syncSliderUI();
-      }
-    });
-
-    // =========================================================================
-    // HERRAMIENTAS
-    // =========================================================================
     function renderTools() {
-      const grid = document.getElementById("tools-grid");
-      grid.innerHTML = "";
+      const grid = document.getElementById("tools-grid"); grid.innerHTML = "";
       toolsList.forEach((t) => {
         const slot = document.createElement("div"); slot.className = "tool-slot";
-        const head = document.createElement("div"); head.className = "tool-slot-head";
-        const name = document.createElement("span"); name.className = "tool-name"; name.textContent = t.name;
-        const cat = document.createElement("span"); cat.className = "tool-cat"; cat.textContent = t.cat;
-        head.append(name, cat);
-        const note = document.createElement("p"); note.className = "tool-note"; note.textContent = t.note;
-        const bar = document.createElement("div"); bar.className = "px-bar";
-        bar.setAttribute("aria-label", `Nivel ${t.level} de 5`);
-        for (let i = 1; i <= 5; i++) {
-          const pip = document.createElement("span");
-          pip.className = `px-pip${i <= t.level ? " on" : ""}`;
-          bar.appendChild(pip);
-        }
-        slot.append(head, note, bar);
+        slot.innerHTML = `<div class="tool-slot-head"><span class="tool-name">${t.name}</span><span class="tool-cat">${t.cat}</span></div><p class="tool-note">${t.note}</p><div class="px-bar" aria-label="Nivel ${t.level} de 5">${Array.from({ length: 5 }, (_, i) => `<span class="px-pip${i + 1 <= t.level ? " on" : ""}"></span>`).join("")}</div>`;
         grid.appendChild(slot);
       });
     }
 
-    // =========================================================================
-    // DETALLE DE OBRA
-    // =========================================================================
     function buildStageItem(src, title) {
       const wrap = document.createElement("div"); wrap.className = "pv-frame-wrap";
       const yt = toYouTubeEmbed(src);
-      if (yt) {
-        const box = document.createElement("div"); box.className = "pv-embed";
-        const iframe = document.createElement("iframe");
-        iframe.src = yt; iframe.title = title; iframe.allowFullscreen = true; iframe.loading = "lazy";
-        iframe.referrerPolicy = "strict-origin-when-cross-origin";
-        box.appendChild(iframe); wrap.appendChild(box);
-      } else if (isVideoFile(src)) {
-        const v = document.createElement("video");
-        v.src = src; v.controls = true; v.playsInline = true; v.preload = "metadata";
-        wrap.appendChild(v);
-      } else {
+      if (yt) { const box = document.createElement("div"); box.className = "pv-embed"; box.innerHTML = `<iframe src="${yt}" title="${title}" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>`; wrap.appendChild(box); }
+      else if (isVideoFile(src)) { const v = document.createElement("video"); v.src = src; v.controls = v.playsInline = true; v.preload = "metadata"; wrap.appendChild(v); }
+      else {
         const zoomBox = document.createElement("div"); zoomBox.className = "pv-zoom-box";
         const img = document.createElement("img"); img.src = src; img.alt = title;
         const tag = document.createElement("span"); tag.className = "pv-zoom-tag"; tag.textContent = "Clic para acercar";
         let zoomed = false;
-        zoomBox.addEventListener("click", () => {
-          zoomed = !zoomed;
-          zoomBox.classList.toggle("is-zoomed", zoomed);
-          tag.textContent = zoomed ? "Clic para alejar" : "Clic para acercar";
-          if (!zoomed) img.style.transformOrigin = "50% 50%";
-        });
-        zoomBox.addEventListener("mousemove", (e) => {
-          if (!zoomed) return;
-          const r = zoomBox.getBoundingClientRect();
-          img.style.transformOrigin = `${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`;
-        });
+        zoomBox.addEventListener("click", () => { zoomed = !zoomed; zoomBox.classList.toggle("is-zoomed", zoomed); tag.textContent = zoomed ? "Clic para alejar" : "Clic para acercar"; if (!zoomed) img.style.transformOrigin = "50% 50%"; });
+        zoomBox.addEventListener("mousemove", (e) => { if (!zoomed) return; const r = zoomBox.getBoundingClientRect(); img.style.transformOrigin = `${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`; });
         zoomBox.append(img, tag); wrap.appendChild(zoomBox);
       }
       return wrap;
     }
 
-    function getNavPool() {
-      return filtered.some((p) => p.slug === currentSlug) ? filtered : projects;
-    }
+    const getNavPool = () => filtered.some((p) => p.slug === currentSlug) ? filtered : projects;
 
     function showProject(slug) {
       const pIdx = projects.findIndex((item) => item.slug === slug);
       if (pIdx === -1) { navigate("trabajos"); return; }
-      closeModals();
-      showGalleryBase();
-
-      const p = projects[pIdx];
-      currentSlug = slug;
+      closeModals(); showGalleryBase();
+      const p = projects[pIdx]; currentSlug = slug;
       projectView.classList.toggle("is-modo-sport", slug === "modo-sport");
-      const pool = getNavPool();
-      const pos = pool.findIndex((item) => item.slug === slug);
+      const pool = getNavPool(), pos = pool.findIndex((item) => item.slug === slug);
       document.getElementById("pv-counter").textContent = `${pad(pos + 1)} / ${pad(pool.length)}`;
-      document.getElementById("pv-title").textContent = p.title;
-      document.getElementById("pv-category").textContent = p.category;
-      document.getElementById("pv-year").textContent = p.year;
-      document.getElementById("pv-format").textContent = p.format;
-      document.getElementById("pv-tools").textContent = p.tools;
-      document.getElementById("pv-desc").textContent = p.desc;
-
-      const stage = document.getElementById("pv-stage");
-      stage.innerHTML = "";
-      if (p.media && p.media.length > 0) {
-        p.media.forEach((src) => stage.appendChild(buildStageItem(src, p.title)));
-      } else if (p.cover) {
-        stage.appendChild(buildStageItem(p.cover, p.title));
-      } else {
-        const wrap = document.createElement("div"); wrap.className = "pv-frame-wrap";
-        const box = document.createElement("div"); box.className = "pv-svg-stage";
-        box.innerHTML = createMockSvg(p, pIdx, "pv");
-        const tag = document.createElement("span"); tag.className = "pv-zoom-tag";
-        tag.textContent = p.category === "VIDEOS" ? 'Añade tu .mp4 o YouTube en media: ["..."]' : 'Añade tu imagen en cover: "img/poster.jpg"';
-        box.appendChild(tag); wrap.appendChild(box); stage.appendChild(wrap);
-      }
-
-      document.title = `${p.title} — Pablo Monroy`;
-      projectView.hidden = false;
-      projectView.scrollTop = 0;
-      updateUiState();
+      document.getElementById("pv-title").textContent = p.title; document.getElementById("pv-category").textContent = p.category;
+      document.getElementById("pv-year").textContent = p.year; document.getElementById("pv-format").textContent = p.format;
+      document.getElementById("pv-tools").textContent = p.tools; document.getElementById("pv-desc").textContent = p.desc;
+      const stage = document.getElementById("pv-stage"); stage.innerHTML = "";
+      if (p.media && p.media.length > 0) p.media.forEach((src) => stage.appendChild(buildStageItem(src, p.title)));
+      else if (p.cover) stage.appendChild(buildStageItem(p.cover, p.title));
+      else { const wrap = document.createElement("div"); wrap.className = "pv-frame-wrap"; const box = document.createElement("div"); box.className = "pv-svg-stage"; box.innerHTML = createMockSvg(p, pIdx, "pv"); wrap.appendChild(box); stage.appendChild(wrap); }
+      document.title = `${p.title} — Pablo Monroy`; projectView.hidden = false; projectView.scrollTop = 0; updateUiState();
     }
 
-    function openProject(slug) {
-      const target = `#/trabajos/${slug}`;
-      if (location.hash === target) showProject(slug);
-      else location.hash = target;
-    }
-
-    function openAdjacent(step) {
-      const pool = getNavPool();
-      if (pool.length <= 1) return;
-      const pos = pool.findIndex((item) => item.slug === currentSlug);
-      openProject(pool[(pos + step + pool.length) % pool.length].slug);
-    }
-
-    function openRandom() {
-      const pool = filtered.length > 0 ? filtered : projects;
-      const cands = pool.length > 1 ? pool.filter((p) => p.slug !== currentSlug) : pool;
-      openProject(cands[Math.floor(Math.random() * cands.length)].slug);
-    }
-
-    function closeModals() {
-      currentSlug = null;
-      document.getElementById("pv-stage").innerHTML = "";
-      projectView.hidden = true;
-      projectView.classList.remove("is-modo-sport");
-      aboutModal.hidden = true;
-      toolsModal.hidden = true;
-      contactModal.hidden = true;
-    }
+    const openProject = (slug) => { const t = `#/trabajos/${slug}`; if (location.hash === t) showProject(slug); else location.hash = t; };
+    const openAdjacent = (step) => { const pool = getNavPool(); if (pool.length <= 1) return; openProject(pool[(pool.findIndex((i) => i.slug === currentSlug) + step + pool.length) % pool.length].slug); };
+    const openRandom = () => { const pool = filtered.length > 0 ? filtered : projects; const cands = pool.length > 1 ? pool.filter((p) => p.slug !== currentSlug) : pool; openProject(cands[Math.floor(Math.random() * cands.length)].slug); };
+    const closeModals = () => { currentSlug = null; document.getElementById("pv-stage").innerHTML = ""; projectView.hidden = true; projectView.classList.remove("is-modo-sport"); aboutModal.hidden = toolsModal.hidden = contactModal.hidden = true; };
 
     function updateUiState() {
-      const onStart = !startScreen.hidden;
-      const modalOpen = !projectView.hidden || !aboutModal.hidden || !toolsModal.hidden || !contactModal.hidden;
-      body.classList.toggle("lock-scroll", onStart || modalOpen);
-      floatingRandom.hidden = onStart || modalOpen;
-
+      const onStart = !startScreen.hidden, modalOpen = !projectView.hidden || !aboutModal.hidden || !toolsModal.hidden || !contactModal.hidden;
+      body.classList.toggle("lock-scroll", onStart || modalOpen); floatingRandom.hidden = onStart || modalOpen;
       const active = isGalleryActive();
-      masonryGrid.querySelectorAll("video").forEach((v) => {
-        if (active) v.play().catch(() => {});
-        else v.pause();
-      });
+      masonryGrid.querySelectorAll("video").forEach((v) => active ? v.play().catch(() => {}) : v.pause());
     }
 
-    function showHomeBase() {
-      lastMainView = "home";
-      startScreen.hidden = false;
-      galleryView.hidden = true;
-      document.title = "Pablo Monroy — Portfolio";
-      startCanvasLoop();
-      updateUiState();
-    }
-
-    function showGalleryBase() {
-      lastMainView = "trabajos";
-      startScreen.hidden = true;
-      galleryView.hidden = false;
-      stopCanvasLoop();
-      document.title = "Pablo Monroy — Trabajos";
-      renderMasonry();
-      updateUiState();
-    }
-
-    function navigate(route) {
-      const target = `#${route}`;
-      if (location.hash === target) syncRoute();
-      else location.hash = target;
-    }
-
-    function closeActiveOverlay() { navigate(lastMainView); }
+    const showHomeBase = () => { lastMainView = "home"; startScreen.hidden = false; galleryView.hidden = true; document.title = "Pablo Monroy — Portfolio"; startCanvasLoop(); updateUiState(); };
+    const showGalleryBase = () => { lastMainView = "trabajos"; startScreen.hidden = true; galleryView.hidden = false; stopCanvasLoop(); document.title = "Pablo Monroy — Trabajos"; renderMasonry(); updateUiState(); };
+    const navigate = (route) => { const t = `#${route}`; if (location.hash === t) syncRoute(); else location.hash = t; };
+    const closeActiveOverlay = () => navigate(lastMainView);
 
     function syncRoute() {
-      const h = location.hash;
-      closeModals();
-      if (h.startsWith("#/trabajos/")) {
-        showProject(decodeURIComponent(h.slice("#/trabajos/".length)));
-      } else if (h === "#trabajos") {
-        showGalleryBase();
-      } else if (h === "#sobre-mi") {
-        if (lastMainView === "trabajos") showGalleryBase();
-        else showHomeBase();
-        selectedSlotIdx = 2;
-        renderCharacterSelect();
-        aboutModal.hidden = false;
-        stopCanvasLoop();
-        document.title = "Sobre mí — Pablo Monroy";
-        updateUiState();
-      } else if (h === "#herramientas") {
-        if (lastMainView === "trabajos") showGalleryBase();
-        else showHomeBase();
-        toolsModal.hidden = false;
-        updateUiState();
-      } else if (h === "#contacto") {
-        if (lastMainView === "trabajos") showGalleryBase();
-        else showHomeBase();
-        contactModal.hidden = false;
-        updateUiState();
-      } else {
-        showHomeBase();
-      }
+      const h = location.hash; closeModals();
+      if (h.startsWith("#/trabajos/")) showProject(decodeURIComponent(h.slice("#/trabajos/".length)));
+      else if (h === "#trabajos") showGalleryBase();
+      else if (h === "#sobre-mi") { lastMainView === "trabajos" ? showGalleryBase() : showHomeBase(); selectedSlotIdx = 2; renderCharacterSelect(); aboutModal.hidden = false; stopCanvasLoop(); document.title = "Sobre mí — Pablo Monroy"; updateUiState(); }
+      else if (h === "#herramientas") { lastMainView === "trabajos" ? showGalleryBase() : showHomeBase(); toolsModal.hidden = false; updateUiState(); }
+      else if (h === "#contacto") { lastMainView === "trabajos" ? showGalleryBase() : showHomeBase(); contactModal.hidden = false; updateUiState(); }
+      else showHomeBase();
     }
 
     document.querySelectorAll("[data-route]").forEach((el) => el.addEventListener("click", () => navigate(el.dataset.route)));
     document.querySelectorAll("[data-close-modal]").forEach((btn) => btn.addEventListener("click", closeActiveOverlay));
     [toolsModal, contactModal].forEach((m) => m.addEventListener("click", (e) => { if (e.target === m) closeActiveOverlay(); }));
-
     document.getElementById("pv-close").addEventListener("click", () => navigate("trabajos"));
     document.getElementById("pv-prev").addEventListener("click", () => openAdjacent(-1));
     document.getElementById("pv-next").addEventListener("click", () => openAdjacent(1));
@@ -2637,28 +1995,21 @@
     floatingRandom.addEventListener("click", openRandom);
 
     function toggleCRT() {
-      const next = html.dataset.crt === "on" ? "off" : "on";
-      html.dataset.crt = next;
+      const next = html.dataset.crt === "on" ? "off" : "on"; html.dataset.crt = next;
       const label = next === "on" ? "[CRT: ON]" : "[CRT: OFF]";
-      document.getElementById("home-crt-btn").textContent = label;
-      document.getElementById("g-crt-btn").textContent = label;
+      document.getElementById("home-crt-btn").textContent = document.getElementById("g-crt-btn").textContent = label;
     }
     document.getElementById("home-crt-btn").addEventListener("click", toggleCRT);
     document.getElementById("g-crt-btn").addEventListener("click", toggleCRT);
 
-    document.querySelectorAll(".filter-pill").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".filter-pill").forEach((b) => b.setAttribute("aria-pressed", "false"));
-        btn.setAttribute("aria-pressed", "true");
-        activeFilter = btn.dataset.filter;
-        renderMasonry();
-      });
-    });
+    document.querySelectorAll(".filter-pill").forEach((btn) => btn.addEventListener("click", () => {
+      document.querySelectorAll(".filter-pill").forEach((b) => b.setAttribute("aria-pressed", "false"));
+      btn.setAttribute("aria-pressed", "true"); activeFilter = btn.dataset.filter; renderMasonry();
+    }));
 
     document.getElementById("copy-email").addEventListener("click", async (e) => {
       const btn = e.currentTarget;
-      try { await navigator.clipboard.writeText(EMAIL); btn.textContent = "¡Copiado!"; }
-      catch { btn.textContent = EMAIL; }
+      try { await navigator.clipboard.writeText(EMAIL); btn.textContent = "¡Copiado!"; } catch { btn.textContent = EMAIL; }
       setTimeout(() => { btn.textContent = "Copiar correo"; }, 2000);
     });
 
@@ -2671,10 +2022,7 @@
         if (e.key === "h" || e.key === "H") navigate("herramientas");
         return;
       }
-      if (!toolsModal.hidden || !contactModal.hidden) {
-        if (e.key === "Escape") closeActiveOverlay();
-        return;
-      }
+      if (!toolsModal.hidden || !contactModal.hidden) { if (e.key === "Escape") closeActiveOverlay(); return; }
       if (!projectView.hidden) {
         if (e.key === "Escape") navigate("trabajos");
         if (document.activeElement && document.activeElement.tagName === "VIDEO") return;
@@ -2684,158 +2032,55 @@
     });
 
     window.addEventListener("hashchange", syncRoute);
+    initStars(); resizeCanvas(); renderCharacterSelect(); renderTools(); renderMasonry(); syncRoute();
 
-    initStars();
-    resizeCanvas();
-    renderCharacterSelect();
-    renderTools();
-    renderMasonry();
-    syncRoute();
-
-    // =========================================================================
-    // DESGASTE ELÉCTRICO ORGÁNICO POR LETRA (SOLO #start-screen .arcade-title)
-    // =========================================================================
     (function initWelcomeArcadeFlicker() {
       const titleEl = document.querySelector("#start-screen .arcade-title");
       if (!titleEl) return;
-
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
       const rawText = (titleEl.dataset.text || titleEl.textContent || "").trim();
       if (!rawText) return;
-
-      titleEl.textContent = "";
-      titleEl.classList.add("is-split");
-
+      titleEl.textContent = ""; titleEl.classList.add("is-split");
       const letters = [...rawText].map((ch) => {
-        const span = document.createElement("span");
-        span.className = "arcade-letter";
-        span.dataset.char = ch;
-
-        const face = document.createElement("span");
-        face.className = "arcade-letter-face";
-        face.textContent = ch === " " ? "\u00A0" : ch;
-        span.appendChild(face);
-        titleEl.appendChild(span);
-
-        return {
-          el: span,
-          baseGlow: 0.88 + Math.random() * 0.24,
-          phase: Math.random() * Math.PI * 2,
-          speed: 1.4 + Math.random() * 2.2,
-          burstTimer: null,
-          cycleTimer: null
-        };
+        const span = document.createElement("span"); span.className = "arcade-letter"; span.dataset.char = ch;
+        const face = document.createElement("span"); face.className = "arcade-letter-face"; face.textContent = ch === " " ? "\u00A0" : ch;
+        span.appendChild(face); titleEl.appendChild(span);
+        return { el: span, baseGlow: 0.88 + Math.random() * 0.24, phase: Math.random() * Math.PI * 2, speed: 1.4 + Math.random() * 2.2, burstTimer: null, cycleTimer: null };
       });
-
-      let rafId = null;
-      let activeDip = null;
-
+      let rafId = null, activeDip = null;
       function applyLetterState(item, nowSec) {
-        if (reduced.matches) {
-          item.el.style.setProperty("--ch-op", "1");
-          item.el.style.setProperty("--ch-glow", "1");
-          return;
-        }
-        const wave = Math.sin(nowSec * item.speed + item.phase) * 0.06 +
-                     Math.sin(nowSec * (item.speed * 2.3) + item.phase * 1.7) * 0.03;
-        let op = Math.min(1, Math.max(0.82, item.baseGlow + wave));
-        let glow = Math.min(1.22, Math.max(0.72, item.baseGlow + wave * 1.4));
-
-        if (activeDip && activeDip.item === item) {
-          op = activeDip.op;
-          glow = activeDip.glow;
-        }
-
-        item.el.style.setProperty("--ch-op", op.toFixed(3));
-        item.el.style.setProperty("--ch-glow", glow.toFixed(3));
+        if (reduced.matches) { item.el.style.setProperty("--ch-op", "1"); item.el.style.setProperty("--ch-glow", "1"); return; }
+        const wave = Math.sin(nowSec * item.speed + item.phase) * 0.06 + Math.sin(nowSec * (item.speed * 2.3) + item.phase * 1.7) * 0.03;
+        let op = Math.min(1, Math.max(0.82, item.baseGlow + wave)), glow = Math.min(1.22, Math.max(0.72, item.baseGlow + wave * 1.4));
+        if (activeDip && activeDip.item === item) { op = activeDip.op; glow = activeDip.glow; }
+        item.el.style.setProperty("--ch-op", op.toFixed(3)); item.el.style.setProperty("--ch-glow", glow.toFixed(3));
       }
-
-      function tickHum(nowMs) {
-        if (!startScreen.hidden) {
-          const nowSec = nowMs * 0.001;
-          for (const item of letters) applyLetterState(item, nowSec);
-        }
-        rafId = requestAnimationFrame(tickHum);
-      }
-
+      function tickHum(nowMs) { if (!startScreen.hidden) { const s = nowMs * 0.001; for (const item of letters) applyLetterState(item, s); } rafId = requestAnimationFrame(tickHum); }
       function runBurst(item, stepsLeft) {
-        if (stepsLeft <= 0 || reduced.matches) {
-          if (activeDip && activeDip.item === item) activeDip = null;
-          scheduleNextFault(item);
-          return;
-        }
-
-        if (document.hidden || startScreen.hidden || (activeDip && activeDip.item !== item)) {
-          scheduleNextFault(item, 900 + Math.random() * 1400);
-          return;
-        }
-
+        if (stepsLeft <= 0 || reduced.matches) { if (activeDip && activeDip.item === item) activeDip = null; scheduleNextFault(item); return; }
+        if (document.hidden || startScreen.hidden || (activeDip && activeDip.item !== item)) { scheduleNextFault(item, 900 + Math.random() * 1400); return; }
         const isBlackout = Math.random() < 0.55;
-        activeDip = {
-          item,
-          op: isBlackout ? 0.08 + Math.random() * 0.12 : 0.36 + Math.random() * 0.24,
-          glow: isBlackout ? 0.08 : 0.32
-        };
-
-        const dipDuration = isBlackout
-          ? 55 + Math.random() * 115
-          : 45 + Math.random() * 80;
-
+        activeDip = { item, op: isBlackout ? 0.08 + Math.random() * 0.12 : 0.36 + Math.random() * 0.24, glow: isBlackout ? 0.08 : 0.32 };
         item.burstTimer = setTimeout(() => {
-          if (activeDip && activeDip.item === item) {
-            activeDip = { item, op: 0.92, glow: 0.95 };
-          }
+          if (activeDip && activeDip.item === item) activeDip = { item, op: 0.92, glow: 0.95 };
           const gap = stepsLeft > 1 ? 65 + Math.random() * 130 : 0;
-          item.burstTimer = setTimeout(() => {
-            if (activeDip && activeDip.item === item) activeDip = null;
-            runBurst(item, stepsLeft - 1);
-          }, gap);
-        }, dipDuration);
+          item.burstTimer = setTimeout(() => { if (activeDip && activeDip.item === item) activeDip = null; runBurst(item, stepsLeft - 1); }, gap);
+        }, isBlackout ? 55 + Math.random() * 115 : 45 + Math.random() * 80);
       }
-
       function scheduleNextFault(item, customDelay) {
         clearTimeout(item.cycleTimer);
-        const delay = typeof customDelay === "number"
-          ? customDelay
-          : 2600 + Math.random() * 8800;
-
         item.cycleTimer = setTimeout(() => {
-          if (document.hidden || startScreen.hidden || activeDip) {
-            scheduleNextFault(item, 1200 + Math.random() * 1800);
-            return;
-          }
-          const burstCount = Math.random() < 0.36
-            ? (Math.random() < 0.5 ? 2 : 3)
-            : 1;
-          runBurst(item, burstCount);
-        }, delay);
+          if (document.hidden || startScreen.hidden || activeDip) { scheduleNextFault(item, 1200 + Math.random() * 1800); return; }
+          runBurst(item, Math.random() < 0.36 ? (Math.random() < 0.5 ? 2 : 3) : 1);
+        }, typeof customDelay === "number" ? customDelay : 2600 + Math.random() * 8800);
       }
-
-      letters.forEach((item, i) => {
-        scheduleNextFault(item, 600 + i * 320 + Math.random() * 2500);
-      });
-
+      letters.forEach((item, i) => scheduleNextFault(item, 600 + i * 320 + Math.random() * 2500));
       reduced.addEventListener("change", () => {
-        if (reduced.matches) {
-          activeDip = null;
-          letters.forEach((item) => {
-            clearTimeout(item.cycleTimer);
-            clearTimeout(item.burstTimer);
-            applyLetterState(item, 0);
-          });
-        } else {
-          letters.forEach((item) => scheduleNextFault(item));
-        }
+        if (reduced.matches) { activeDip = null; letters.forEach((item) => { clearTimeout(item.cycleTimer); clearTimeout(item.burstTimer); applyLetterState(item, 0); }); }
+        else letters.forEach((item) => scheduleNextFault(item));
       });
-
       rafId = requestAnimationFrame(tickHum);
-      window.addEventListener("beforeunload", () => {
-        if (rafId) cancelAnimationFrame(rafId);
-        letters.forEach((item) => {
-          clearTimeout(item.cycleTimer);
-          clearTimeout(item.burstTimer);
-        });
-      });
+      window.addEventListener("beforeunload", () => { if (rafId) cancelAnimationFrame(rafId); letters.forEach((item) => { clearTimeout(item.cycleTimer); clearTimeout(item.burstTimer); }); });
     })();
   </script>
 </body>
