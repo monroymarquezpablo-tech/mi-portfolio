@@ -48,7 +48,13 @@
     .crt-lines {
       position: fixed; inset: 0; pointer-events: none; z-index: 94;
       background:
-        repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.22) 0px, rgba(0, 0, 0, 0.22) 1px, transparent 1px, transparent 3px),
+        repeating-linear-gradient(
+          0deg,
+          rgba(0, 0, 0, 0.22) 0px,
+          rgba(0, 0, 0, 0.22) 1px,
+          transparent 1px,
+          transparent 3px
+        ),
         radial-gradient(ellipse at center, transparent 58%, rgba(0, 0, 0, 0.52) 100%);
       transition: opacity 0.25s ease;
     }
@@ -242,51 +248,44 @@
     .cs-ctrl-btn { display: inline-flex; align-items: center; gap: 0.5rem; color: #e8fff0; }
     .cs-ctrl-btn svg { width: 24px; height: 24px; }
 
-    /* ============================================================
-       VENTANA HERRAMIENTAS: MAC DOCK ARCADE (SCROLL + AUTO-SCROLL)
-       ============================================================ */
     .modal-backdrop { position: fixed; inset: 0; z-index: 80; background: rgba(2, 6, 4, 0.76); backdrop-filter: blur(5px); display: flex; align-items: center; justify-content: center; padding: 1rem; }
     .arcade-window { width: min(680px, 100%); max-height: 90svh; overflow-y: auto; background: linear-gradient(180deg, #09150e 0%, #050c08 100%); border: 2px solid var(--green); box-shadow: 0 0 36px rgba(44, 255, 125, 0.25), 0 24px 60px rgba(0, 0, 0, 0.9); padding: clamp(1.2rem, 3vw, 2rem); }
-    .arcade-window.is-dock-window { width: min(820px, 100%); }
     .win-title { font-family: var(--font-display); font-style: italic; font-weight: 900; font-size: clamp(1.7rem, 4vw, 2.4rem); text-transform: uppercase; margin: 1rem 0 0.5rem; color: var(--ink); text-shadow: 0 3px 0 var(--green-deep), 0 0 18px rgba(44, 255, 125, 0.35); }
-    .dock-controls-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; margin: 0.9rem 0 0.55rem; }
-    .dock-hint { font-family: var(--font-pixel); font-size: 0.76rem; color: var(--muted); }
-    .mac-dock-wrap {
-      position: relative; width: 100%; overflow-x: auto; overflow-y: visible;
-      padding: 28px 18px 20px; border-radius: 16px;
-      background: linear-gradient(180deg, rgba(44, 255, 125, 0.14) 0%, rgba(10, 28, 18, 0.88) 45%, rgba(4, 12, 8, 0.96) 100%);
-      border: 1px solid rgba(154, 255, 193, 0.36);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 16px 34px rgba(0, 0, 0, 0.72);
-      scrollbar-width: thin; scrollbar-color: rgba(44, 255, 125, 0.45) rgba(5, 11, 7, 0.5);
-    }
-    .mac-dock-track { display: flex; align-items: flex-end; gap: 14px; width: max-content; padding-right: 12px; }
-    .dock-item { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 0 0 auto; transition: transform 0.12s ease; }
-    .dock-tooltip {
-      position: absolute; top: -30px; left: 50%; transform: translateX(-50%);
-      background: rgba(5, 12, 8, 0.96); border: 1px solid var(--green); color: var(--ink);
-      font-family: var(--font-pixel); font-size: 0.72rem; padding: 0.14rem 0.48rem; border-radius: 4px;
-      white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.14s ease;
-    }
-    .dock-item:hover .dock-tooltip, .dock-item.is-selected .dock-tooltip { opacity: 1; }
-    .dock-icon-btn {
-      width: 62px; height: 62px; border-radius: 15px; display: grid; place-items: center;
-      background: rgba(8, 20, 13, 0.9); border: 1.5px solid rgba(154, 255, 193, 0.45);
-      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
-    }
-    .dock-item.is-selected .dock-icon-btn, .dock-icon-btn:hover { border-color: var(--green); box-shadow: 0 0 20px rgba(44, 255, 125, 0.5), 0 12px 24px rgba(0, 0, 0, 0.75); }
-    .dock-label { font-family: var(--font-pixel); font-size: 0.7rem; color: var(--muted); white-space: nowrap; }
-    .dock-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--green); opacity: 0; box-shadow: 0 0 6px var(--green); }
-    .dock-item.is-selected .dock-dot { opacity: 1; }
-    .dock-detail-card { margin-top: 1rem; border: 1px solid var(--line); background: rgba(44, 255, 125, 0.05); padding: 0.95rem 1.1rem; border-radius: 6px; }
-    .dock-detail-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
-    .dock-detail-name { font-family: var(--font-display); font-style: italic; font-size: 1.25rem; color: var(--ink); }
-    .dock-detail-cat { font-family: var(--font-pixel); font-size: 0.76rem; color: var(--green); text-transform: uppercase; }
-    .dock-detail-note { margin: 0.45rem 0 0.7rem; color: var(--muted); font-size: 0.86rem; }
-    .px-bar { display: flex; gap: 4px; }
-    .px-pip { height: 8px; flex: 1; border: 1px solid var(--line); background: rgba(44, 255, 125, 0.08); }
-    .px-pip.on { background: var(--green); border-color: var(--green); box-shadow: 0 0 8px rgba(44, 255, 125, 0.5); }
     .win-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--line-soft); }
+
+    /* Dock macOS clásico (sin estética arcade ni ficha de nivel) */
+    .arcade-window.is-mac-window {
+      width: min(860px, 100%);
+      background: rgba(235, 238, 242, 0.92);
+      color: #181a1f;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      border-radius: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(18px);
+    }
+    .arcade-window.is-mac-window .pv-head { color: #3a3f47; border-bottom-color: rgba(0, 0, 0, 0.12); }
+    .arcade-window.is-mac-window .chip-btn { background: rgba(255, 255, 255, 0.75); color: #181a1f; border-color: rgba(0, 0, 0, 0.18); }
+    .arcade-window.is-mac-window .win-title { color: #14161a; text-shadow: none; font-style: normal; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif; margin: 0.9rem 0 0.35rem; }
+    .mac-dock-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin: 0.4rem 0 0.85rem; font-size: 0.8rem; color: #4b525c; }
+    .mac-dock-scroller {
+      position: relative; width: 100%; overflow-x: auto; overflow-y: visible;
+      padding: 36px 22px 16px; border-radius: 22px;
+      background: rgba(190, 195, 202, 0.78); border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 12px 28px rgba(0, 0, 0, 0.25);
+      cursor: grab; user-select: none; scrollbar-width: none;
+    }
+    .mac-dock-scroller::-webkit-scrollbar { display: none; }
+    .mac-dock-scroller.is-dragging { cursor: grabbing; }
+    .mac-dock-row { display: flex; align-items: flex-end; gap: 12px; width: max-content; }
+    .mac-dock-sep { width: 1.5px; height: 46px; margin: 0 4px 18px; background: rgba(24, 26, 31, 0.26); flex: 0 0 auto; }
+    .mac-app { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 0 0 auto; }
+    .mac-app-tip { position: absolute; top: -28px; left: 50%; transform: translateX(-50%); padding: 2px 8px; border-radius: 6px; background: rgba(28, 30, 34, 0.92); color: #fff; font-size: 0.72rem; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.14s ease; }
+    .mac-app:hover .mac-app-tip { opacity: 1; }
+    .mac-app-icon { width: 58px; height: 58px; border-radius: 14px; display: grid; place-items: center; box-shadow: 0 8px 16px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.35); transition: transform 0.12s ease; pointer-events: none; }
+    .mac-app-name { font-size: 0.7rem; color: #23272e; max-width: 82px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .arcade-window.is-mac-window .win-actions { border-top-color: rgba(0, 0, 0, 0.12); }
+    .arcade-window.is-mac-window .chip-solid { background: #1d1f24; border-color: #1d1f24; color: #fff; }
+
     [hidden] { display: none !important; }
 
     #start-screen .arcade-title .arcade-letter { --ch-op: 1; --ch-glow: 1; position: relative; display: inline-block; opacity: var(--ch-op); filter: drop-shadow(0 0 calc(16px * var(--ch-glow)) rgba(44, 255, 125, calc(0.42 * var(--ch-glow)))); transition: opacity 45ms linear, filter 65ms linear; }
@@ -458,39 +457,20 @@
     </div>
   </section>
 
-  <!-- ============================================================
-       VENTANA: HERRAMIENTAS (MAC DOCK)
-       ============================================================ -->
   <div class="modal-backdrop" id="tools-modal" hidden role="dialog" aria-modal="true" aria-labelledby="tools-title">
-    <div class="arcade-window is-dock-window">
+    <div class="arcade-window is-mac-window">
       <div class="pv-head">
-        <span>MAC DOCK // LOADOUT</span>
+        <span>Dock</span>
         <button class="chip-btn" type="button" data-close-modal>Cerrar ✕</button>
       </div>
       <h2 class="win-title" id="tools-title">Herramientas</h2>
-
-      <div class="dock-controls-row">
-        <span class="dock-hint">Haz scroll, arrastra o pasa el cursor · Auto-scroll activo</span>
-        <div style="display:flex; gap:0.45rem;">
-          <button class="chip-btn" type="button" id="dock-auto-btn">[AUTO: ON]</button>
-          <button class="chip-btn" type="button" id="dock-prev-btn">←</button>
-          <button class="chip-btn" type="button" id="dock-next-btn">→</button>
-        </div>
+      <div class="mac-dock-bar">
+        <span>Arrastra para moverte libremente · Bucle automático activo</span>
+        <button class="chip-btn" type="button" id="dock-auto-btn">Pausar bucle</button>
       </div>
-
-      <div class="mac-dock-wrap" id="mac-dock-wrap" aria-label="Barra de herramientas estilo Mac Dock">
-        <div class="mac-dock-track" id="mac-dock-track"></div>
+      <div class="mac-dock-scroller" id="mac-dock-scroller" aria-label="Dock de herramientas">
+        <div class="mac-dock-row" id="mac-dock-row"></div>
       </div>
-
-      <div class="dock-detail-card" id="dock-detail-card">
-        <div class="dock-detail-head">
-          <strong class="dock-detail-name" id="dock-detail-name">Photoshop</strong>
-          <span class="dock-detail-cat" id="dock-detail-cat">Imagen</span>
-        </div>
-        <p class="dock-detail-note" id="dock-detail-note"></p>
-        <div class="px-bar" id="dock-detail-bar" aria-label="Nivel de uso"></div>
-      </div>
-
       <div class="win-actions">
         <button class="chip-solid" type="button" data-route="trabajos">Ir a la galería →</button>
         <button class="chip-btn" type="button" data-route="sobre-mi">Sobre mí</button>
@@ -523,16 +503,20 @@
       { id: "locked-4", unlocked: false, nameLine1: "BLOQUEADO", nameLine2: "SLOT 04", tag: "EXPANSIÓN // BLOQUEADA", status: "PRÓXIMAMENTE", bio: "Casilla reservada para el futuro archivo." }
     ];
 
-    const toolsList = [
-      { name: "Photoshop", cat: "Imagen", level: 5, note: "Posters, texturas, fotomontaje y acabado.", badge: "Ps", bg: "#082238", fg: "#31a8ff" },
-      { name: "Illustrator", cat: "Vector", level: 5, note: "Tipografía, gráficos vectoriales y logos.", badge: "Ai", bg: "#331700", fg: "#ff9a00" },
-      { name: "InDesign", cat: "Editorial", level: 4, note: "Retículas, maquetación y arte final impreso.", badge: "Id", bg: "#3a071d", fg: "#ff4b9f" },
-      { name: "Premiere Pro", cat: "Video", level: 4, note: "Montaje rítmico, edición y exportación.", badge: "Pr", bg: "#1c0838", fg: "#9999ff" },
-      { name: "After Effects", cat: "Motion", level: 4, note: "Animaciones, loops y tipografía en movimiento.", badge: "Ae", bg: "#140836", fg: "#cf96ff" },
-      { name: "ChatGPT", cat: "IA Texto", level: 4, note: "Brainstorming, conceptos, copy y estructura.", badge: "GPT", bg: "#08291d", fg: "#2cff7d" },
-      { name: "Gemini", cat: "IA Multimodal", level: 4, note: "Iteración rápida, análisis visual y apoyo creativo.", badge: "✦", bg: "#0c2233", fg: "#7cf3ff" },
-      { name: "Magnific", cat: "Escalado IA", level: 4, note: "Upscaling y recuperación de detalle en piezas.", badge: "MG", bg: "#102d1b", fg: "#9affc1" },
-      { name: "Claude", cat: "IA Razonamiento", level: 4, note: "Revisión crítica, guiones y organización.", badge: "C", bg: "#2c180f", fg: "#f4a27b" }
+    const macApps = [
+      { name: "Photoshop", badge: "Ps", bg: "linear-gradient(180deg,#0f3554,#071a2b)", fg: "#31a8ff" },
+      { name: "InDesign", badge: "Id", bg: "linear-gradient(180deg,#520b2a,#2b0415)", fg: "#ff4b9f" },
+      { name: "Illustrator", badge: "Ai", bg: "linear-gradient(180deg,#4f2400,#2b1200)", fg: "#ff9a00" },
+      { name: "Audition", badge: "Au", bg: "linear-gradient(180deg,#0c3b36,#051f1c)", fg: "#34f5c5" },
+      { name: "Media Encoder", badge: "Me", bg: "linear-gradient(180deg,#2d1152,#16062b)", fg: "#b98eff" },
+      { name: "Premiere", badge: "Pr", bg: "linear-gradient(180deg,#291254,#14072e)", fg: "#9999ff" },
+      { name: "Canva", badge: "CNV", bg: "linear-gradient(180deg,#18b5d8,#6b3ce9)", fg: "#ffffff" },
+      { name: "Paquete Office", badge: "365", bg: "linear-gradient(180deg,#d83b01,#962400)", fg: "#ffffff" },
+      { name: "Hoja de cálculo de Google", badge: "⊞", bg: "linear-gradient(180deg,#26a65b,#15733c)", fg: "#ffffff" },
+      { name: "ChatGPT", badge: "GPT", bg: "linear-gradient(180deg,#1f2328,#0e1013)", fg: "#ffffff" },
+      { name: "Gemini", badge: "✦", bg: "linear-gradient(180deg,#1c4ea8,#4b2c99)", fg: "#dce8ff" },
+      { name: "Claude", badge: "C", bg: "linear-gradient(180deg,#d97757,#9c4d33)", fg: "#fff5f0" },
+      { name: "Magnific", badge: "MG", bg: "linear-gradient(180deg,#20242c,#0d1015)", fg: "#e2f1ff" }
     ];
 
     const projects = [
@@ -574,99 +558,89 @@
     const isVideoFile = (u) => /\.(mp4|webm|mov)(\?.*)?$/i.test(u);
     const parseRatio = (r) => { const p = String(r || "1 / 1").split("/").map(Number); return (p.length === 2 && p[0] > 0 && p[1] > 0) ? p[1] / p[0] : 1; };
 
-    function renderToolSvg(tool) {
-      return `<svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true">
-        <rect x="4" y="4" width="56" height="56" rx="14" fill="${tool.bg}" stroke="${tool.fg}" stroke-width="2.5"/>
-        <text x="32" y="40" text-anchor="middle" fill="${tool.fg}" font-family="Orbitron, Impact, sans-serif" font-weight="900" font-size="${tool.badge.length > 2 ? "16" : "23"}">${tool.badge}</text>
-      </svg>`;
-    }
-
-    // =========================================================================
-    // MAC DOCK: MAGNIFICACIÓN + SCROLL MANUAL + AUTO-SCROLL PAUSABLE
-    // =========================================================================
-    const dockWrap = document.getElementById("mac-dock-wrap");
-    const dockTrack = document.getElementById("mac-dock-track");
+    const dockScroller = document.getElementById("mac-dock-scroller");
+    const dockRow = document.getElementById("mac-dock-row");
     const dockAutoBtn = document.getElementById("dock-auto-btn");
-    let selectedToolIdx = 0, dockAutoEnabled = true, dockPausedUntil = 0, dockRaf = null, dockDir = 1, isDraggingDock = false, dragStartX = 0, dragScrollLeft = 0;
+    let dockLoopOn = true, dockDragging = false, dockStartX = 0, dockStartScroll = 0, dockRaf = null;
 
-    function updateDockDetail() {
-      const t = toolsList[selectedToolIdx];
-      document.getElementById("dock-detail-name").textContent = t.name;
-      document.getElementById("dock-detail-cat").textContent = t.cat;
-      document.getElementById("dock-detail-note").textContent = t.note;
-      const bar = document.getElementById("dock-detail-bar");
-      bar.innerHTML = Array.from({ length: 5 }, (_, i) => `<span class="px-pip${i + 1 <= t.level ? " on" : ""}"></span>`).join("");
-      dockTrack.querySelectorAll(".dock-item").forEach((el, i) => el.classList.toggle("is-selected", i === selectedToolIdx));
+    function buildMacAppEl(app) {
+      const el = document.createElement("div");
+      el.className = "mac-app";
+      const fs = app.badge.length > 2 ? "15" : (app.badge.length === 1 ? "26" : "21");
+      el.innerHTML = `
+        <span class="mac-app-tip">${app.name}</span>
+        <div class="mac-app-icon" style="background:${app.bg}">
+          <svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true">
+            <text x="32" y="41" text-anchor="middle" fill="${app.fg}" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif" font-weight="800" font-size="${fs}">${app.badge}</text>
+          </svg>
+        </div>
+        <span class="mac-app-name">${app.name}</span>
+      `;
+      return el;
     }
 
-    function applyDockMagnification(pointerX) {
-      const items = [...dockTrack.querySelectorAll(".dock-item")];
-      items.forEach((item, i) => {
-        const btn = item.querySelector(".dock-icon-btn");
-        const rect = item.getBoundingClientRect();
-        const center = rect.left + rect.width / 2;
-        let scale = i === selectedToolIdx ? 1.12 : 1;
-        if (typeof pointerX === "number") {
-          const dist = Math.abs(pointerX - center);
-          if (dist < 110) scale = Math.max(scale, 1 + (1 - dist / 110) * 0.42);
+    function renderMacDock() {
+      dockRow.innerHTML = "";
+      [macApps, macApps].forEach((group, gIdx) => {
+        group.forEach((app) => dockRow.appendChild(buildMacAppEl(app)));
+        if (gIdx === 0) {
+          const sep = document.createElement("div");
+          sep.className = "mac-dock-sep";
+          sep.setAttribute("aria-hidden", "true");
+          dockRow.appendChild(sep);
         }
-        btn.style.transform = `translateY(${(scale - 1) * -26}px) scale(${scale.toFixed(3)})`;
       });
     }
 
-    function pauseDockAuto(ms = 3500) { dockPausedUntil = performance.now() + ms; }
-
-    function selectTool(idx, scrollIntoView = true) {
-      selectedToolIdx = (idx + toolsList.length) % toolsList.length;
-      updateDockDetail();
-      applyDockMagnification();
-      const target = dockTrack.children[selectedToolIdx];
-      if (scrollIntoView && target) target.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-    }
-
-    function renderDock() {
-      dockTrack.innerHTML = "";
-      toolsList.forEach((t, idx) => {
-        const item = document.createElement("div");
-        item.className = `dock-item${idx === selectedToolIdx ? " is-selected" : ""}`;
-        item.innerHTML = `<span class="dock-tooltip">${t.name}</span><button class="dock-icon-btn" type="button" aria-label="${t.name}">${renderToolSvg(t)}</button><span class="dock-label">${t.name}</span><span class="dock-dot"></span>`;
-        item.querySelector(".dock-icon-btn").addEventListener("click", () => { pauseDockAuto(5000); selectTool(idx, false); });
-        dockTrack.appendChild(item);
+    function applyMacMagnification(clientX) {
+      const items = dockRow.querySelectorAll(".mac-app");
+      items.forEach((item) => {
+        const icon = item.querySelector(".mac-app-icon");
+        if (typeof clientX !== "number") { icon.style.transform = ""; return; }
+        const r = item.getBoundingClientRect();
+        const dist = Math.abs(clientX - (r.left + r.width / 2));
+        const scale = dist < 110 ? 1 + (1 - dist / 110) * 0.55 : 1;
+        icon.style.transform = `translateY(${(scale - 1) * -28}px) scale(${scale.toFixed(3)})`;
       });
-      updateDockDetail();
-      applyDockMagnification();
     }
 
-    function tickDockAuto(now) {
-      if (!toolsModal.hidden && dockAutoEnabled && !isDraggingDock && now > dockPausedUntil) {
-        const maxScroll = dockWrap.scrollWidth - dockWrap.clientWidth;
-        if (maxScroll > 4) {
-          dockWrap.scrollLeft += dockDir * 0.55;
-          if (dockWrap.scrollLeft >= maxScroll - 1) dockDir = -1;
-          else if (dockWrap.scrollLeft <= 1) dockDir = 1;
-        }
+    function wrapDockScroll() {
+      const half = dockRow.scrollWidth / 2;
+      if (half <= 0) return;
+      if (dockScroller.scrollLeft >= half) dockScroller.scrollLeft -= half;
+      else if (dockScroller.scrollLeft <= 0) dockScroller.scrollLeft += half;
+    }
+
+    function tickMacDock() {
+      if (!toolsModal.hidden && dockLoopOn && !dockDragging) {
+        dockScroller.scrollLeft += 0.65;
+        wrapDockScroll();
       }
-      dockRaf = requestAnimationFrame(tickDockAuto);
+      dockRaf = requestAnimationFrame(tickMacDock);
     }
 
-    dockWrap.addEventListener("pointermove", (e) => {
-      pauseDockAuto(2600);
-      applyDockMagnification(e.clientX);
-      if (isDraggingDock) dockWrap.scrollLeft = dragScrollLeft - (e.clientX - dragStartX);
+    dockScroller.addEventListener("pointerdown", (e) => {
+      dockDragging = true;
+      dockStartX = e.clientX;
+      dockStartScroll = dockScroller.scrollLeft;
+      dockScroller.classList.add("is-dragging");
+      dockScroller.setPointerCapture(e.pointerId);
     });
-    dockWrap.addEventListener("pointerdown", (e) => { isDraggingDock = true; dragStartX = e.clientX; dragScrollLeft = dockWrap.scrollLeft; pauseDockAuto(4500); });
-    window.addEventListener("pointerup", () => { isDraggingDock = false; });
-    dockWrap.addEventListener("pointerleave", () => applyDockMagnification());
-    dockWrap.addEventListener("wheel", (e) => {
-      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { dockWrap.scrollLeft += e.deltaY; e.preventDefault(); }
-      pauseDockAuto(4000);
-    }, { passive: false });
-    document.getElementById("dock-auto-btn").addEventListener("click", (e) => {
-      dockAutoEnabled = !dockAutoEnabled;
-      e.currentTarget.textContent = dockAutoEnabled ? "[AUTO: ON]" : "[AUTO: OFF]";
+    dockScroller.addEventListener("pointermove", (e) => {
+      applyMacMagnification(e.clientX);
+      if (!dockDragging) return;
+      dockScroller.scrollLeft = dockStartScroll - (e.clientX - dockStartX);
+      wrapDockScroll();
     });
-    document.getElementById("dock-prev-btn").addEventListener("click", () => { pauseDockAuto(4500); selectTool(selectedToolIdx - 1); });
-    document.getElementById("dock-next-btn").addEventListener("click", () => { pauseDockAuto(4500); selectTool(selectedToolIdx + 1); });
+    const endDockDrag = () => { dockDragging = false; dockScroller.classList.remove("is-dragging"); };
+    dockScroller.addEventListener("pointerup", endDockDrag);
+    dockScroller.addEventListener("pointercancel", endDockDrag);
+    dockScroller.addEventListener("pointerleave", () => applyMacMagnification());
+    dockScroller.addEventListener("scroll", wrapDockScroll, { passive: true });
+    dockAutoBtn.addEventListener("click", () => {
+      dockLoopOn = !dockLoopOn;
+      dockAutoBtn.textContent = dockLoopOn ? "Pausar bucle" : "Reanudar bucle";
+    });
 
     function buildTile(p, idx) {
       const btn = document.createElement("button"); btn.type = "button"; btn.className = "tile";
@@ -695,7 +669,7 @@
       filtered.forEach((p, idx) => { let t = 0; for (let i = 1; i < h.length; i++) if (h[i] < h[t]) t = i; cols[t].appendChild(buildTile(p, idx)); h[t] += (p._natRatio || parseRatio(p.ratio)) + 0.04; });
     }
 
-    const csCharImg = document.getElementById("cs-char-img"), csCharFallback = document.getElementById("cs-char-fallback"), csSlotsWrap = document.getElementById("cs-slots"), csBioCard = document.getElementById("cs-bio-card");
+    const csCharImg = document.getElementById("cs-char-img"), csCharFallback = document.getElementById("cs-char-fallback"), csSlotsWrap = document.getElementById("cs-slots");
     csCharImg.addEventListener("error", () => { csCharImg.hidden = true; csCharFallback.hidden = false; });
     csCharImg.src = CHARACTER_IMG;
     function renderCharacterSelect() {
@@ -745,7 +719,7 @@
       if (h.startsWith("#/trabajos/")) showProject(decodeURIComponent(h.slice("#/trabajos/".length)));
       else if (h === "#trabajos") { startScreen.hidden = true; galleryView.hidden = false; renderMasonry(); }
       else if (h === "#sobre-mi") { renderCharacterSelect(); aboutModal.hidden = false; }
-      else if (h === "#herramientas") { toolsModal.hidden = false; pauseDockAuto(1200); }
+      else if (h === "#herramientas") { toolsModal.hidden = false; }
       else if (h === "#contacto") contactModal.hidden = false;
       else { startScreen.hidden = false; galleryView.hidden = true; }
       body.classList.toggle("lock-scroll", !startScreen.hidden || !projectView.hidden || !aboutModal.hidden || !toolsModal.hidden || !contactModal.hidden);
@@ -770,8 +744,8 @@
     document.getElementById("copy-email").addEventListener("click", async (e) => { try { await navigator.clipboard.writeText(EMAIL); e.currentTarget.textContent = "¡Copiado!"; } catch {} });
     window.addEventListener("hashchange", syncRoute);
 
-    resizeCanvas(); renderCharacterSelect(); renderDock(); renderMasonry(); syncRoute();
-    animId = requestAnimationFrame(loopCanvas); dockRaf = requestAnimationFrame(tickDockAuto);
+    resizeCanvas(); renderCharacterSelect(); renderMacDock(); renderMasonry(); syncRoute();
+    animId = requestAnimationFrame(loopCanvas); dockRaf = requestAnimationFrame(tickMacDock);
 
     (function initWelcomeArcadeFlicker() {
       const el = document.querySelector("#start-screen .arcade-title"); if (!el) return;
