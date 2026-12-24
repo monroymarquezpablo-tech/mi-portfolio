@@ -107,9 +107,7 @@
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -2px 8px rgba(44, 255, 125, 0.35), 0 0 18px rgba(44, 255, 125, 0.28), 0 6px 18px rgba(0, 0, 0, 0.62);
       backdrop-filter: blur(4px); text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85); transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
     }
-    .arcade-btn .btn-cursor { position: absolute; left: -24px; width: 16px; height: 15px; color: var(--green); opacity: 0; transform: translateX(-4px); transition: opacity 0.14s ease, transform 0.14s ease; filter: drop-shadow(0 0 6px var(--green-glow)); pointer-events: none; }
     .arcade-btn:hover, .arcade-btn:focus-visible { transform: translateY(-2px); background: linear-gradient(180deg, rgba(84, 255, 148, 0.52) 0%, rgba(20, 128, 62, 0.72) 52%, rgba(44, 255, 125, 0.38) 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 0 26px rgba(44, 255, 125, 0.62), 0 8px 20px rgba(0, 0, 0, 0.72); }
-    .arcade-btn:hover .btn-cursor, .arcade-btn:focus-visible .btn-cursor { opacity: 1; transform: translateX(0); }
     .arcade-btn.is-featured { border-color: #d6ffe5; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78), inset 0 -2px 10px rgba(44, 255, 125, 0.5), 0 0 26px rgba(44, 255, 125, 0.48), 0 6px 20px rgba(0, 0, 0, 0.68); }
     .hud-bottom { position: relative; z-index: 3; display: flex; justify-content: space-between; align-items: end; padding: 0 clamp(1.1rem, 3.2vw, 2.4rem) clamp(0.9rem, 2.4vw, 1.5rem); font-family: var(--font-pixel); font-size: 0.85rem; letter-spacing: 0.08em; color: var(--ink); }
     .brand-mark { border: 2px solid var(--green); padding: 0.16rem 0.48rem; font-weight: 700; box-shadow: 0 0 12px rgba(44, 255, 125, 0.3); background: rgba(5, 11, 7, 0.7); }
@@ -163,8 +161,6 @@
     .tile:hover { border-color: var(--green); box-shadow: 0 0 22px rgba(44, 255, 125, 0.36); z-index: 2; }
     .tile img, .tile video { display: block; width: 100%; height: auto; background: #08120c; transition: transform 0.26s ease; }
     .tile:hover img, .tile:hover video { transform: scale(1.025); }
-    .tile-svg-wrap { display: block; width: 100%; position: relative; overflow: hidden; }
-    .tile-svg-wrap svg { display: block; width: 100%; height: 100%; }
     .video-badge { position: absolute; top: 8px; right: 8px; z-index: 3; display: inline-flex; align-items: center; gap: 0.32rem; background: rgba(5, 11, 7, 0.86); border: 1px solid var(--green); color: var(--green); font-family: var(--font-pixel); font-size: 0.68rem; letter-spacing: 0.08em; padding: 0.14rem 0.42rem; pointer-events: none; }
     .rec-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 6px var(--green); animation: pulse 1.2s ease-in-out infinite; }
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
@@ -185,8 +181,6 @@
     .pv-zoom-box.is-zoomed { cursor: zoom-out; }
     .pv-zoom-box.is-zoomed img { transform: scale(2.1); }
     .pv-zoom-tag { position: absolute; bottom: 10px; right: 10px; z-index: 6; background: rgba(5, 11, 7, 0.88); border: 1px solid var(--line); color: var(--green); font-family: var(--font-pixel); font-size: 0.74rem; padding: 0.2rem 0.5rem; pointer-events: none; }
-    .pv-embed { position: relative; aspect-ratio: 16 / 9; width: 100%; background: #000; }
-    .pv-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
     .pv-frame-wrap video { display: block; width: 100%; height: auto; max-height: 80svh; margin-inline: auto; background: #000; }
     .pv-info-col { padding: clamp(1.4rem, 3vw, 2.4rem); display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; border-left: 1px solid var(--line); background: var(--panel); }
     .pv-head { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; font-family: var(--font-pixel); font-size: 0.82rem; color: var(--green); padding-bottom: 0.9rem; border-bottom: 1px solid var(--line-soft); }
@@ -208,7 +202,6 @@
         linear-gradient(155deg, #09120c 23px, transparent 23px);
       background-size: 100% 100%, 100% 100%, 58px 58px, 58px 58px;
     }
-    .cs-bg-graff { position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.2; overflow: hidden; }
     .cs-header { position: relative; z-index: 4; padding: clamp(0.9rem, 2.5vw, 1.5rem) clamp(1.1rem, 3.2vw, 2.6rem) 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
     .cs-back-btn { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.36rem 0.72rem; font-family: var(--font-pixel); font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; color: #e9fff1; background: rgba(8, 22, 14, 0.86); border: 1px solid var(--green); border-radius: 2px; }
     .cs-back-btn:hover { background: var(--green); color: #031107; font-weight: 700; }
@@ -222,15 +215,12 @@
     .cs-char-fallback { width: min(320px, 85%); aspect-ratio: 3 / 4.2; border: 2px dashed var(--green); background: rgba(8, 22, 14, 0.72); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; padding: 1.4rem; text-align: center; margin-bottom: 3rem; }
     .cs-info-col { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; align-self: center; gap: clamp(0.4rem, 1.4vw, 0.9rem); padding-bottom: clamp(5.8rem, 15vh, 8.2rem); }
     .cs-name-box { margin: 0; width: 100%; max-width: 560px; }
-    .cs-graff-svg { display: block; width: min(520px, 46vw); max-width: 100%; height: auto; overflow: visible; transform: rotate(-5deg) translateX(-8px); }
     .cs-graff-fallback { display: flex; flex-direction: column; line-height: 0.92; transform: rotate(-5deg); padding: 0.4rem 0 0.8rem; filter: url(#spray-text-soft); }
     .cs-spray-line { font-family: var(--font-marker); font-size: clamp(2.6rem, 5.8vw, 4.4rem); text-transform: uppercase; color: var(--green); }
     .cs-spray-line.line-2 { margin-left: clamp(0.8rem, 2.2vw, 1.8rem); color: #84ffb6; }
     .cs-bio-card { width: min(500px, 100%); background: linear-gradient(180deg, rgba(11, 29, 18, 0.88) 0%, rgba(5, 13, 8, 0.92) 100%); border: 1px solid rgba(44, 255, 125, 0.32); border-top: 3px solid var(--green); padding: 1rem 1.2rem 1.15rem; backdrop-filter: blur(6px); }
     .cs-bio-tag { font-family: var(--font-pixel); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green); margin-bottom: 0.5rem; display: flex; justify-content: space-between; }
     .cs-bio-text { margin: 0; color: #dfffe9; font-size: clamp(0.84rem, 1.3vw, 0.96rem); line-height: 1.55; }
-    .cs-bio-card.is-shake { animation: cardShake 0.32s ease; }
-    @keyframes cardShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 70% { transform: translateX(5px); } }
     .cs-roster-dock { position: fixed; left: 50%; bottom: 62px; transform: translateX(-50%); z-index: 6; display: flex; align-items: center; gap: clamp(0.35rem, 1vw, 0.65rem); }
     .cs-arrow { font-family: var(--font-pixel); font-size: clamp(1.35rem, 2.5vw, 1.9rem); color: #e8fff0; padding: 0.25rem 0.45rem; }
     .cs-slots { display: flex; align-items: center; gap: clamp(0.38rem, 0.9vw, 0.65rem); }
@@ -240,87 +230,31 @@
     .cs-slot-inner { position: relative; width: 100%; height: 100%; overflow: hidden; display: flex; align-items: flex-end; justify-content: center; }
     .cs-slot-portrait { width: 100%; height: 100%; object-fit: cover; object-position: 50% 8%; display: block; }
     .cs-silhouette { width: 82%; height: 82%; color: #070d09; }
-    .cs-lock { position: absolute; width: 18px; height: 18px; top: 44%; left: 50%; transform: translate(-50%, -50%); color: #e8fff0; }
-    .cs-sketch-frame { position: absolute; inset: -11px; width: calc(100% + 22px); height: calc(100% + 22px); pointer-events: none; color: var(--green); opacity: 0; }
-    .cs-slot.active .cs-sketch-frame { opacity: 1; }
     .cs-bottom-bar { position: relative; z-index: 7; min-height: 54px; background: rgba(3, 8, 5, 0.96); border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.5rem clamp(1rem, 3.2vw, 2.5rem); font-family: var(--font-pixel); font-size: clamp(0.8rem, 1.35vw, 0.98rem); text-transform: uppercase; }
     .cs-ctrl-group { display: flex; align-items: center; gap: clamp(0.9rem, 2.4vw, 2rem); }
     .cs-ctrl-btn { display: inline-flex; align-items: center; gap: 0.5rem; color: #e8fff0; }
-    .cs-ctrl-btn svg { width: 24px; height: 24px; }
 
     .modal-backdrop { position: fixed; inset: 0; z-index: 80; background: rgba(2, 6, 4, 0.76); backdrop-filter: blur(5px); display: flex; align-items: center; justify-content: center; padding: 1rem; }
     .arcade-window { width: min(680px, 100%); max-height: 90svh; overflow-y: auto; background: linear-gradient(180deg, #09150e 0%, #050c08 100%); border: 2px solid var(--green); box-shadow: 0 0 36px rgba(44, 255, 125, 0.25), 0 24px 60px rgba(0, 0, 0, 0.9); padding: clamp(1.2rem, 3vw, 2rem); }
     .win-title { font-family: var(--font-display); font-style: italic; font-weight: 900; font-size: clamp(1.7rem, 4vw, 2.4rem); text-transform: uppercase; margin: 1rem 0 0.5rem; color: var(--ink); text-shadow: 0 3px 0 var(--green-deep), 0 0 18px rgba(44, 255, 125, 0.35); }
     .win-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--line-soft); }
 
-    /* Dock macOS cristalizado dentro de ventana verde arcade */
     .arcade-window.is-dock-window { width: min(880px, 100%); }
     .mac-dock-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin: 0.4rem 0 0.85rem; font-family: var(--font-pixel); font-size: 0.78rem; color: var(--muted); }
-    .mac-dock-stage {
-      position: relative;
-      padding: 82px 12px 26px;
-      border-radius: 26px;
-      background:
-        radial-gradient(ellipse at 50% 100%, rgba(255, 255, 255, 0.14), transparent 68%),
-        linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(0, 0, 0, 0.28) 100%);
-    }
-    .mac-dock-scroller {
-      position: relative; width: 100%; overflow-x: auto; overflow-y: visible;
-      padding: 16px 24px 12px; border-radius: 22px;
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.68) 0%, rgba(214, 220, 228, 0.72) 48%, rgba(182, 189, 198, 0.78) 100%);
-      backdrop-filter: blur(22px) saturate(1.35);
-      -webkit-backdrop-filter: blur(22px) saturate(1.35);
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      box-shadow:
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.9),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.35),
-        0 18px 36px rgba(0, 0, 0, 0.48),
-        0 2px 6px rgba(0, 0, 0, 0.25);
-      cursor: grab; user-select: none; scrollbar-width: none;
-    }
+    .mac-dock-stage { position: relative; padding: 82px 12px 26px; border-radius: 26px; background: radial-gradient(ellipse at 50% 100%, rgba(255, 255, 255, 0.14), transparent 68%), linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(0, 0, 0, 0.28) 100%); }
+    .mac-dock-scroller { position: relative; width: 100%; overflow-x: auto; overflow-y: visible; padding: 16px 24px 12px; border-radius: 22px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.68) 0%, rgba(214, 220, 228, 0.72) 48%, rgba(182, 189, 198, 0.78) 100%); backdrop-filter: blur(22px) saturate(1.35); border: 1px solid rgba(255, 255, 255, 0.85); box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.9), 0 18px 36px rgba(0, 0, 0, 0.48); cursor: grab; user-select: none; scrollbar-width: none; }
     .mac-dock-scroller::-webkit-scrollbar { display: none; }
     .mac-dock-scroller.is-dragging { cursor: grabbing; }
     .mac-dock-row { display: flex; align-items: flex-end; gap: 12px; width: max-content; }
-    .mac-dock-sep {
-      width: 1.5px; height: 48px; margin: 0 6px 20px;
-      background: linear-gradient(180deg, transparent, rgba(24, 26, 31, 0.32) 30%, rgba(24, 26, 31, 0.32) 70%, transparent);
-      flex: 0 0 auto;
-    }
+    .mac-dock-sep { width: 1.5px; height: 48px; margin: 0 6px 20px; background: linear-gradient(180deg, transparent, rgba(24, 26, 31, 0.32) 30%, rgba(24, 26, 31, 0.32) 70%, transparent); flex: 0 0 auto; }
     .mac-app { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 0 0 auto; z-index: 1; }
     .mac-app:hover { z-index: 10; }
-    .mac-app-tip {
-      position: absolute; top: -36px; left: 50%; transform: translate(-50%, 0);
-      padding: 4px 10px; border-radius: 7px;
-      background: rgba(34, 37, 42, 0.92);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #ffffff;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
-      font-size: 0.74rem; font-weight: 600; white-space: nowrap;
-      opacity: 0; pointer-events: none; z-index: 20;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.42);
-      transition: opacity 0.14s ease, transform 0.12s ease;
-    }
+    .mac-app-tip { position: absolute; top: -36px; left: 50%; transform: translate(-50%, 0); padding: 4px 10px; border-radius: 7px; background: rgba(34, 37, 42, 0.92); border: 1px solid rgba(255, 255, 255, 0.22); color: #ffffff; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif; font-size: 0.74rem; font-weight: 600; white-space: nowrap; opacity: 0; pointer-events: none; z-index: 20; transition: opacity 0.14s ease, transform 0.12s ease; }
     .mac-app:hover .mac-app-tip { opacity: 1; }
-    .mac-app-icon {
-      position: relative;
-      width: 58px; height: 58px; border-radius: 14px; display: grid; place-items: center;
-      overflow: hidden;
-      box-shadow: 0 9px 18px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.38);
-      transition: transform 0.12s ease; pointer-events: none;
-    }
-    .mac-app-icon::after {
-      content: ""; position: absolute; inset: 0; border-radius: inherit;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 48%);
-      pointer-events: none;
-    }
+    .mac-app-icon { position: relative; width: 58px; height: 58px; border-radius: 14px; display: grid; place-items: center; overflow: hidden; box-shadow: 0 9px 18px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.38); transition: transform 0.12s ease; pointer-events: none; }
     .mac-app-icon img { width: 100%; height: 100%; object-fit: contain; display: block; }
-    .mac-app-name {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
-      font-size: 0.7rem; font-weight: 500; color: #1d2127;
-      max-width: 84px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
+    .mac-app-fallback { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif; font-weight: 800; font-size: 1rem; }
+    .mac-app-name { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif; font-size: 0.7rem; font-weight: 500; color: #1d2127; max-width: 84px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     [hidden] { display: none !important; }
 
@@ -591,10 +525,23 @@
 
     let activeFilter = "Todos", searchTerm = "", filtered = [...projects], currentSlug = null, lastMainView = "home", selectedSlotIdx = 2;
     const getLimits = () => ({ min: 2, max: 6, def: window.innerWidth <= 680 ? 2 : 4 });
-    let currentCols = getLimits().def, rebalanceTimer = null;
+    let currentCols = getLimits().def, lastLayoutCols = 0;
     const pad = (n) => String(n).padStart(2, "0");
     const isVideoFile = (u) => /\.(mp4|webm|mov)(\?.*)?$/i.test(u);
     const parseRatio = (r) => { const p = String(r || "1 / 1").split("/").map(Number); return (p.length === 2 && p[0] > 0 && p[1] > 0) ? p[1] / p[0] : 1; };
+    const isGalleryActive = () => !galleryView.hidden && startScreen.hidden && projectView.hidden && aboutModal.hidden && toolsModal.hidden && contactModal.hidden;
+
+    function playAllGalleryVideos() {
+      const active = isGalleryActive();
+      masonryGrid.querySelectorAll("video").forEach((v) => {
+        if (active) {
+          v.muted = true;
+          v.play().catch(() => {});
+        } else {
+          v.pause();
+        }
+      });
+    }
 
     const dockScroller = document.getElementById("mac-dock-scroller");
     const dockRow = document.getElementById("mac-dock-row");
@@ -604,17 +551,39 @@
     function buildMacAppEl(app) {
       const el = document.createElement("div");
       el.className = "mac-app";
-      const fs = app.badge.length > 2 ? "15" : (app.badge.length === 1 ? "26" : "21");
-      const fallbackSvg = `<svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><text x="32" y="41" text-anchor="middle" fill="${app.fg}" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif" font-weight="800" font-size="${fs}">${app.badge}</text></svg>`;
-      el.innerHTML = `
-        <span class="mac-app-tip">${app.name}</span>
-        <div class="mac-app-icon" style="background:${app.bg}">
-          ${app.img
-            ? `<img src="${app.img}" alt="${app.name}" onerror="this.outerHTML=${JSON.stringify(fallbackSvg)}">`
-            : fallbackSvg}
-        </div>
-        <span class="mac-app-name">${app.name}</span>
-      `;
+      const iconBox = document.createElement("div");
+      iconBox.className = "mac-app-icon";
+      iconBox.style.background = app.bg;
+
+      const fallback = document.createElement("span");
+      fallback.className = "mac-app-fallback";
+      fallback.style.color = app.fg;
+      fallback.textContent = app.badge;
+      fallback.hidden = true;
+      iconBox.appendChild(fallback);
+
+      if (app.img) {
+        const img = document.createElement("img");
+        img.src = app.img;
+        img.alt = app.name;
+        img.addEventListener("error", () => {
+          img.hidden = true;
+          fallback.hidden = false;
+        });
+        iconBox.appendChild(img);
+      } else {
+        fallback.hidden = false;
+      }
+
+      const tip = document.createElement("span");
+      tip.className = "mac-app-tip";
+      tip.textContent = app.name;
+
+      const label = document.createElement("span");
+      label.className = "mac-app-name";
+      label.textContent = app.name;
+
+      el.append(tip, iconBox, label);
       return el;
     }
 
@@ -689,30 +658,91 @@
     });
 
     function buildTile(p, idx) {
-      const btn = document.createElement("button"); btn.type = "button"; btn.className = "tile";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "tile";
       btn.addEventListener("click", () => openProject(p.slug));
-      const vid = (p.cover && isVideoFile(p.cover)) ? p.cover : "";
-      if (vid) {
-        const v = document.createElement("video"); v.muted = v.defaultMuted = v.loop = v.autoplay = v.playsInline = true; v.preload = "metadata"; v.src = vid; btn.appendChild(v);
+
+      const vid = (p.cover && isVideoFile(p.cover)) ? p.cover : ((p.media && p.media[0] && isVideoFile(p.media[0])) ? p.media[0] : "");
+      if (vid && p.category === "VIDEOS") {
+        const v = document.createElement("video");
+        v.muted = true;
+        v.defaultMuted = true;
+        v.loop = true;
+        v.autoplay = true;
+        v.playsInline = true;
+        v.preload = "metadata";
+        v.style.aspectRatio = p.ratio || "16 / 9";
+        v.style.objectFit = "cover";
+        v.addEventListener("error", () => {
+          v.remove();
+          const img = document.createElement("img");
+          img.src = "img/Modo Sport.png";
+          img.alt = p.title;
+          btn.prepend(img);
+        });
+        v.src = vid;
+        btn.appendChild(v);
       } else if (p.cover) {
-        const img = document.createElement("img"); img.src = p.cover; img.alt = p.title; img.loading = "lazy";
-        img.addEventListener("load", () => { if (img.naturalWidth) { p._natRatio = img.naturalHeight / img.naturalWidth; clearTimeout(rebalanceTimer); rebalanceTimer = setTimeout(() => { if (!galleryView.hidden) renderMasonry(); }, 120); } });
+        const img = document.createElement("img");
+        img.src = p.cover;
+        img.alt = p.title;
+        img.loading = "lazy";
+        img.style.aspectRatio = p.ratio || "4 / 5";
+        img.style.objectFit = "cover";
         btn.appendChild(img);
       }
-      if (p.category === "VIDEOS") { const b = document.createElement("span"); b.className = "video-badge"; b.innerHTML = `<span class="rec-dot"></span>VIDEO`; btn.appendChild(b); }
-      const ov = document.createElement("div"); ov.className = "tile-overlay"; ov.innerHTML = `<span class="tile-ov-meta">${pad(idx + 1)} / ${p.category} · ${p.year}</span><span class="tile-ov-title">${p.title}</span>`; btn.appendChild(ov);
+
+      if (p.category === "VIDEOS") {
+        const b = document.createElement("span");
+        b.className = "video-badge";
+        b.innerHTML = `<span class="rec-dot"></span>VIDEO`;
+        btn.appendChild(b);
+      }
+
+      const ov = document.createElement("div");
+      ov.className = "tile-overlay";
+      ov.innerHTML = `<span class="tile-ov-meta">${pad(idx + 1)} / ${p.category} · ${p.year}</span><span class="tile-ov-title">${p.title}</span>`;
+      btn.appendChild(ov);
       return btn;
     }
 
-    function renderMasonry() {
-      const lim = getLimits(); currentCols = Math.min(lim.max, Math.max(lim.min, currentCols));
-      colsSlider.value = String(lim.min + lim.max - currentCols); colsReadout.textContent = `${currentCols} col.`; masonryGrid.dataset.cols = String(currentCols);
+    function renderMasonry(force = false) {
+      const lim = getLimits();
+      currentCols = Math.min(lim.max, Math.max(lim.min, currentCols));
+      colsSlider.value = String(lim.min + lim.max - currentCols);
+      colsReadout.textContent = `${currentCols} col.`;
+      masonryGrid.dataset.cols = String(currentCols);
+
       const q = searchTerm.trim().toLowerCase();
       filtered = projects.filter((p) => (activeFilter === "Todos" || p.category === activeFilter) && (!q || p.title.toLowerCase().includes(q)));
-      workCount.textContent = `(${pad(filtered.length)})`; masonryGrid.innerHTML = ""; worksEmpty.hidden = filtered.length > 0;
-      const cols = Array.from({ length: currentCols }, () => { const c = document.createElement("div"); c.className = "masonry-col"; masonryGrid.appendChild(c); return c; });
+      workCount.textContent = `(${pad(filtered.length)})`;
+      worksEmpty.hidden = filtered.length > 0;
+
+      if (!force && lastLayoutCols === currentCols && masonryGrid.children.length === currentCols && masonryGrid.dataset.queryKey === `${activeFilter}|${q}`) {
+        playAllGalleryVideos();
+        return;
+      }
+
+      lastLayoutCols = currentCols;
+      masonryGrid.dataset.queryKey = `${activeFilter}|${q}`;
+      masonryGrid.innerHTML = "";
+      if (filtered.length === 0) return;
+
+      const cols = Array.from({ length: currentCols }, () => {
+        const c = document.createElement("div");
+        c.className = "masonry-col";
+        masonryGrid.appendChild(c);
+        return c;
+      });
       const h = new Array(currentCols).fill(0);
-      filtered.forEach((p, idx) => { let t = 0; for (let i = 1; i < h.length; i++) if (h[i] < h[t]) t = i; cols[t].appendChild(buildTile(p, idx)); h[t] += (p._natRatio || parseRatio(p.ratio)) + 0.04; });
+      filtered.forEach((p, idx) => {
+        let t = 0;
+        for (let i = 1; i < h.length; i++) if (h[i] < h[t]) t = i;
+        cols[t].appendChild(buildTile(p, idx));
+        h[t] += parseRatio(p.ratio) + 0.04;
+      });
+      playAllGalleryVideos();
     }
 
     const csCharImg = document.getElementById("cs-char-img"), csCharFallback = document.getElementById("cs-char-fallback"), csSlotsWrap = document.getElementById("cs-slots");
@@ -740,7 +770,7 @@
       for (let zi = 0; zi <= 18; zi++) { const wz = 1 + (zi / 18) * 14, sc = Math.min(cw, ch) * 0.9 / (wz + 3.6); ctx.beginPath(); for (let xi = 0; xi <= 28; xi++) { const wx = -10 + (xi / 28) * 20, wy = Math.sin(wx * 0.5 + t * 0.6) * Math.cos(wz * 0.35 - t * 0.35) * 1.1 - 1; const x = cw * 0.5 + (wx - mouseNX * 0.6) * sc, y = ch * 0.62 - (wy - 2.2) * sc; xi ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); }
     }
     function loopCanvas(now) { if (!startScreen.hidden) drawWireframe(now * 0.001); animId = requestAnimationFrame(loopCanvas); }
-    window.addEventListener("resize", resizeCanvas);
+    window.addEventListener("resize", () => { resizeCanvas(); renderMasonry(); });
     window.addEventListener("pointermove", (e) => { mouseNX = (e.clientX / Math.max(1, cw) - 0.5) * 1.1; }, { passive: true });
 
     function showProject(slug) {
@@ -754,22 +784,24 @@
       const stage = document.getElementById("pv-stage"); stage.innerHTML = "";
       const wrap = document.createElement("div"); wrap.className = "pv-frame-wrap";
       const src = (p.media && p.media[0]) || p.cover;
-      if (isVideoFile(src)) { const v = document.createElement("video"); v.src = src; v.controls = v.playsInline = true; wrap.appendChild(v); }
+      if (isVideoFile(src)) { const v = document.createElement("video"); v.src = src; v.controls = v.playsInline = true; v.autoplay = true; wrap.appendChild(v); }
       else { const zb = document.createElement("div"); zb.className = "pv-zoom-box"; zb.innerHTML = `<img src="${src}" alt="${p.title}"><span class="pv-zoom-tag">Clic para acercar</span>`; zb.addEventListener("click", () => zb.classList.toggle("is-zoomed")); wrap.appendChild(zb); }
-      stage.appendChild(wrap); projectView.hidden = false;
+      stage.appendChild(wrap); projectView.hidden = false; playAllGalleryVideos();
     }
     const openProject = (slug) => { location.hash = `#/trabajos/${slug}`; };
     function closeModals() { projectView.hidden = aboutModal.hidden = toolsModal.hidden = contactModal.hidden = true; document.getElementById("pv-stage").innerHTML = ""; }
     function syncRoute() {
       const h = location.hash; closeModals();
       if (h.startsWith("#/trabajos/")) showProject(decodeURIComponent(h.slice("#/trabajos/".length)));
-      else if (h === "#trabajos") { startScreen.hidden = true; galleryView.hidden = false; renderMasonry(); }
+      else if (h === "#trabajos") { lastMainView = "trabajos"; startScreen.hidden = true; galleryView.hidden = false; renderMasonry(); }
       else if (h === "#sobre-mi") { renderCharacterSelect(); aboutModal.hidden = false; }
       else if (h === "#herramientas") { toolsModal.hidden = false; }
       else if (h === "#contacto") contactModal.hidden = false;
-      else { startScreen.hidden = false; galleryView.hidden = true; }
-      body.classList.toggle("lock-scroll", !startScreen.hidden || !projectView.hidden || !aboutModal.hidden || !toolsModal.hidden || !contactModal.hidden);
-      floatingRandom.hidden = !startScreen.hidden || !projectView.hidden || !aboutModal.hidden || !toolsModal.hidden || !contactModal.hidden;
+      else { lastMainView = "home"; startScreen.hidden = false; galleryView.hidden = true; }
+      const locked = !startScreen.hidden || !projectView.hidden || !aboutModal.hidden || !toolsModal.hidden || !contactModal.hidden;
+      body.classList.toggle("lock-scroll", locked);
+      floatingRandom.hidden = locked;
+      playAllGalleryVideos();
     }
 
     document.querySelectorAll("[data-route]").forEach((b) => b.addEventListener("click", () => { const r = `#${b.dataset.route}`; if (location.hash === r) syncRoute(); else location.hash = r; }));
@@ -781,16 +813,16 @@
     document.getElementById("pv-random").addEventListener("click", rand); floatingRandom.addEventListener("click", rand);
     const toggleCRT = () => { const n = html.dataset.crt === "on" ? "off" : "on"; html.dataset.crt = n; document.getElementById("home-crt-btn").textContent = document.getElementById("g-crt-btn").textContent = n === "on" ? "[CRT: ON]" : "[CRT: OFF]"; };
     document.getElementById("home-crt-btn").addEventListener("click", toggleCRT); document.getElementById("g-crt-btn").addEventListener("click", toggleCRT);
-    document.querySelectorAll(".filter-pill").forEach((b) => b.addEventListener("click", () => { document.querySelectorAll(".filter-pill").forEach((x) => x.setAttribute("aria-pressed", "false")); b.setAttribute("aria-pressed", "true"); activeFilter = b.dataset.filter; renderMasonry(); }));
-    document.getElementById("size-dec").addEventListener("click", () => { currentCols = Math.min(6, currentCols + 1); renderMasonry(); });
-    document.getElementById("size-inc").addEventListener("click", () => { currentCols = Math.max(2, currentCols - 1); renderMasonry(); });
-    colsSlider.addEventListener("input", () => { currentCols = 8 - Number(colsSlider.value); renderMasonry(); });
-    colsReadout.addEventListener("click", () => { currentCols = getLimits().def; renderMasonry(); });
-    searchInput.addEventListener("input", (e) => { searchTerm = e.target.value; renderMasonry(); });
+    document.querySelectorAll(".filter-pill").forEach((b) => b.addEventListener("click", () => { document.querySelectorAll(".filter-pill").forEach((x) => x.setAttribute("aria-pressed", "false")); b.setAttribute("aria-pressed", "true"); activeFilter = b.dataset.filter; renderMasonry(true); }));
+    document.getElementById("size-dec").addEventListener("click", () => { currentCols = Math.min(6, currentCols + 1); renderMasonry(true); });
+    document.getElementById("size-inc").addEventListener("click", () => { currentCols = Math.max(2, currentCols - 1); renderMasonry(true); });
+    colsSlider.addEventListener("input", () => { currentCols = 8 - Number(colsSlider.value); renderMasonry(true); });
+    colsReadout.addEventListener("click", () => { currentCols = getLimits().def; renderMasonry(true); });
+    searchInput.addEventListener("input", (e) => { searchTerm = e.target.value; renderMasonry(true); });
     document.getElementById("copy-email").addEventListener("click", async (e) => { try { await navigator.clipboard.writeText(EMAIL); e.currentTarget.textContent = "¡Copiado!"; } catch {} });
     window.addEventListener("hashchange", syncRoute);
 
-    resizeCanvas(); renderCharacterSelect(); renderMacDock(); renderMasonry(); syncRoute();
+    resizeCanvas(); renderCharacterSelect(); renderMacDock(); renderMasonry(true); syncRoute();
     animId = requestAnimationFrame(loopCanvas); dockRaf = requestAnimationFrame(tickMacDock);
 
     (function initWelcomeArcadeFlicker() {
