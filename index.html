@@ -161,9 +161,8 @@
     .masonry-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: var(--gap); }
     .tile { position: relative; display: block; width: 100%; overflow: hidden; background: var(--mat); border: 1px solid rgba(44, 255, 125, 0.2); border-radius: 3px; padding: 0; text-align: left; transition: border-color 0.16s ease, box-shadow 0.16s ease; }
     .tile:hover { border-color: var(--green); box-shadow: 0 0 22px rgba(44, 255, 125, 0.36); z-index: 2; }
-    .tile img, .tile video { display: block; width: 100%; height: auto; max-height: 52svh; object-fit: cover; background: #08120c; transition: transform 0.26s ease; }
-    .masonry-grid[data-cols="2"] .tile img,
-    .masonry-grid[data-cols="2"] .tile video { max-height: 62svh; }
+    .tile img { display: block; width: 100%; height: auto; aspect-ratio: 210 / 297; object-fit: contain; background: #07110b; transition: transform 0.26s ease; }
+    .tile video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #08120c; transition: transform 0.26s ease; }
     .tile:hover img, .tile:hover video { transform: scale(1.025); }
     .video-badge { position: absolute; top: 8px; right: 8px; z-index: 3; display: inline-flex; align-items: center; gap: 0.32rem; background: rgba(5, 11, 7, 0.86); border: 1px solid var(--green); color: var(--green); font-family: var(--font-pixel); font-size: 0.68rem; letter-spacing: 0.08em; padding: 0.14rem 0.42rem; pointer-events: none; }
     .rec-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 6px var(--green); animation: pulse 1.2s ease-in-out infinite; }
@@ -542,26 +541,26 @@
     ];
 
     const projects = [
-      { slug: "modo-sport", title: "MODO SPORT", category: "POSTERS", year: "2026", format: "Digital", tools: "Photoshop", ratio: "4 / 5", art: 0, label: "MODO SPORT", desc: "Póster Modo Sport.", cover: "img/Modo Sport.png", media: ["img/Modo Sport.png"] },
+      { slug: "modo-sport", title: "MODO SPORT", category: "POSTERS", year: "2026", format: "Digital", tools: "Photoshop", ratio: "210 / 297", art: 0, label: "MODO SPORT", desc: "Póster Modo Sport.", cover: "img/Modo Sport.png", media: ["img/Modo Sport.png"] },
       { slug: "mvrk", title: "MVRK", category: "VIDEOS", year: "2026", format: "MP4", tools: "Premiere", ratio: "16 / 9", art: 1, label: "MVRK", desc: "Aftermovie Mvrk @mvrkx1 Movistar Arena Madrid “ME FUI” 06/02/2026", cover: "video/murk-loop.mp4", media: ["video/murk.mp4"] },
-      { slug: "semprecor", title: "SEMPRECOR", category: "POSTERS", year: "—", format: "Imagen", tools: "—", ratio: "4 / 5", art: 0, label: "SEMPRECOR", desc: "Proyecto Semprecor.", cover: "img/SEMPRECOR.png", media: ["img/SEMPRECOR.png"] },
+      { slug: "semprecor", title: "SEMPRECOR", category: "POSTERS", year: "—", format: "Imagen", tools: "—", ratio: "210 / 297", art: 0, label: "SEMPRECOR", desc: "Proyecto Semprecor.", cover: "img/SEMPRECOR.png", media: ["img/SEMPRECOR.png"] },
       { slug: "bon-7-4", title: "Número 7 · Bon Calso", category: "VIDEOS", year: "2026", format: "MP4", tools: "Vídeo", ratio: "16 / 9", art: 1, label: "Número 7 · Bon Calso", desc: "Vídeo Número 7 · Bon Calso.", cover: "video/bon7.4.mp4", media: ["video/bon7.4.mp4"] },
-      { slug: "bella-vista", title: "BELLA VISTA", category: "POSTERS", year: "—", format: "Imagen", tools: "—", ratio: "4 / 5", art: 0, label: "BELLA VISTA", desc: "Proyecto Bella Vista.", cover: "img/Bella Vista.png", media: ["img/Bella Vista.png"] },
-      { slug: "q1", title: "Q1", category: "POSTERS", year: "—", format: "Imagen", tools: "—", ratio: "4 / 5", art: 0, label: "Q1", desc: "Proyecto Q1.", cover: "img/q1.png", media: ["img/q1.png"] },
-      { slug: "a0-blanco", title: "A0 BLANCO", category: "POSTERS", year: "—", format: "Imagen", tools: "—", ratio: "4 / 5", art: 0, label: "A0 BLANCO", desc: "Proyecto A0 blanco.", cover: "img/A0 blanco.png", media: ["img/A0 blanco.png"] },
-      { slug: "a0-negro", title: "A0 NEGRO", category: "POSTERS", year: "—", format: "Imagen", tools: "—", ratio: "4 / 5", art: 0, label: "A0 NEGRO", desc: "Proyecto A0 negro.", cover: "img/A0 negro.png", media: ["img/A0 negro.png"] },
-      { slug: "el-principe", title: "EL PRINCIPE", category: "POSTERS", year: "—", format: "Imagen", tools: "—", ratio: "4 / 5", art: 0, label: "EL PRINCIPE", desc: "Proyecto El principe.", cover: "img/el principe.png", media: ["img/el principe.png"] },
-      { slug: "rolling", title: "ROLLING", category: "POSTERS", year: "—", format: "Imagen", tools: "—", ratio: "4 / 5", art: 0, label: "ROLLING", desc: "Proyecto Rolling.", cover: "img/rolling.png", media: ["img/rolling.png"] },
-      { slug: "lls2", title: "LLS2", category: "POSTERS", year: "—", format: "Imagen", tools: "—", ratio: "4 / 5", art: 0, label: "LLS2", desc: "Proyecto lls2.", cover: "img/lls2.png", media: ["img/lls2.png"] },
-      { slug: "lls", title: "LLS", category: "POSTERS", year: "—", format: "Imagen", tools: "—", ratio: "4 / 5", art: 0, label: "LLS", desc: "Proyecto lls.", cover: "img/lls.png", media: ["img/lls.png"] },
-      { slug: "guxo", title: "GUXO", category: "POSTERS", year: "—", format: "Imagen", tools: "—", ratio: "4 / 5", art: 0, label: "GUXO", desc: "Proyecto Guxo.", cover: "img/guxo.png", media: ["img/guxo.png"] },
-      { slug: "la-pantera", title: "LA PANTERA", category: "POSTERS", year: "—", format: "Imagen", tools: "—", ratio: "4 / 5", art: 0, label: "LA PANTERA", desc: "Proyecto La Pantera.", cover: "img/la pantera.png", media: ["img/la pantera.png"] },
-      { slug: "la-pantera2", title: "LA PANTERA 2", category: "POSTERS", year: "—", format: "Imagen", tools: "—", ratio: "4 / 5", art: 0, label: "LA PANTERA 2", desc: "Proyecto La Pantera 2.", cover: "img/la pantera2.png", media: ["img/la pantera2.png"] },
-      { slug: "lhaine", title: "LHAINE", category: "POSTERS", year: "—", format: "Imagen", tools: "—", ratio: "4 / 5", art: 0, label: "LHAINE", desc: "Proyecto Lhaine.", cover: "img/lhaine.png", media: ["img/lhaine.png"] },
-      { slug: "elodiosiempregana", title: "ELODIOSIEMPREGANA", category: "POSTERS", year: "—", format: "Imagen", tools: "—", ratio: "4 / 5", art: 0, label: "ELODIOSIEMPREGANA", desc: "Proyecto elodiosiempregana.", cover: "img/elodiosiempregana.png", media: ["img/elodiosiempregana.png"] },
-      { slug: "guxo2", title: "GUXO 2", category: "POSTERS", year: "—", format: "Imagen", tools: "—", ratio: "4 / 5", art: 0, label: "GUXO 2", desc: "Proyecto Guxo 2.", cover: "img/guxo2.png", media: ["img/guxo2.png"] },
-      { slug: "guxo3", title: "GUXO 3", category: "POSTERS", year: "—", format: "Imagen", tools: "—", ratio: "4 / 5", art: 0, label: "GUXO 3", desc: "Proyecto Guxo 3.", cover: "img/guxo3.png", media: ["img/guxo3.png"] },
-      { slug: "pbr-x-el-baifo", title: "PBR X EL BAIFO", category: "POSTERS", year: "—", format: "Imagen", tools: "—", ratio: "4 / 5", art: 0, label: "PBR X EL BAIFO", desc: "Proyecto PBR x El Baifo.", cover: "img/pbr x el baifo.png", media: ["img/pbr x el baifo.png"] }
+      { slug: "bella-vista", title: "BELLA VISTA", category: "POSTERS", year: "—", format: "Imagen", tools: "—", ratio: "210 / 297", art: 0, label: "BELLA VISTA", desc: "Proyecto Bella Vista.", cover: "img/Bella Vista.png", media: ["img/Bella Vista.png"] },
+      { slug: "q1", title: "Q1", category: "POSTERS", year: "—", format: "Imagen", tools: "—", ratio: "210 / 297", art: 0, label: "Q1", desc: "Proyecto Q1.", cover: "img/q1.png", media: ["img/q1.png"] },
+      { slug: "a0-blanco", title: "A0 BLANCO", category: "POSTERS", year: "—", format: "Imagen", tools: "—", ratio: "210 / 297", art: 0, label: "A0 BLANCO", desc: "Proyecto A0 blanco.", cover: "img/A0 blanco.png", media: ["img/A0 blanco.png"] },
+      { slug: "a0-negro", title: "A0 NEGRO", category: "POSTERS", year: "—", format: "Imagen", tools: "—", ratio: "210 / 297", art: 0, label: "A0 NEGRO", desc: "Proyecto A0 negro.", cover: "img/A0 negro.png", media: ["img/A0 negro.png"] },
+      { slug: "el-principe", title: "EL PRINCIPE", category: "POSTERS", year: "—", format: "Imagen", tools: "—", ratio: "210 / 297", art: 0, label: "EL PRINCIPE", desc: "Proyecto El principe.", cover: "img/el principe.png", media: ["img/el principe.png"] },
+      { slug: "rolling", title: "ROLLING", category: "POSTERS", year: "—", format: "Imagen", tools: "—", ratio: "210 / 297", art: 0, label: "ROLLING", desc: "Proyecto Rolling.", cover: "img/rolling.png", media: ["img/rolling.png"] },
+      { slug: "lls2", title: "LLS2", category: "POSTERS", year: "—", format: "Imagen", tools: "—", ratio: "210 / 297", art: 0, label: "LLS2", desc: "Proyecto lls2.", cover: "img/lls2.png", media: ["img/lls2.png"] },
+      { slug: "lls", title: "LLS", category: "POSTERS", year: "—", format: "Imagen", tools: "—", ratio: "210 / 297", art: 0, label: "LLS", desc: "Proyecto lls.", cover: "img/lls.png", media: ["img/lls.png"] },
+      { slug: "guxo", title: "GUXO", category: "POSTERS", year: "—", format: "Imagen", tools: "—", ratio: "210 / 297", art: 0, label: "GUXO", desc: "Proyecto Guxo.", cover: "img/guxo.png", media: ["img/guxo.png"] },
+      { slug: "la-pantera", title: "LA PANTERA", category: "POSTERS", year: "—", format: "Imagen", tools: "—", ratio: "210 / 297", art: 0, label: "LA PANTERA", desc: "Proyecto La Pantera.", cover: "img/la pantera.png", media: ["img/la pantera.png"] },
+      { slug: "la-pantera2", title: "LA PANTERA 2", category: "POSTERS", year: "—", format: "Imagen", tools: "—", ratio: "210 / 297", art: 0, label: "LA PANTERA 2", desc: "Proyecto La Pantera 2.", cover: "img/la pantera2.png", media: ["img/la pantera2.png"] },
+      { slug: "lhaine", title: "LHAINE", category: "POSTERS", year: "—", format: "Imagen", tools: "—", ratio: "210 / 297", art: 0, label: "LHAINE", desc: "Proyecto Lhaine.", cover: "img/lhaine.png", media: ["img/lhaine.png"] },
+      { slug: "elodiosiempregana", title: "ELODIOSIEMPREGANA", category: "POSTERS", year: "—", format: "Imagen", tools: "—", ratio: "210 / 297", art: 0, label: "ELODIOSIEMPREGANA", desc: "Proyecto elodiosiempregana.", cover: "img/elodiosiempregana.png", media: ["img/elodiosiempregana.png"] },
+      { slug: "guxo2", title: "GUXO 2", category: "POSTERS", year: "—", format: "Imagen", tools: "—", ratio: "210 / 297", art: 0, label: "GUXO 2", desc: "Proyecto Guxo 2.", cover: "img/guxo2.png", media: ["img/guxo2.png"] },
+      { slug: "guxo3", title: "GUXO 3", category: "POSTERS", year: "—", format: "Imagen", tools: "—", ratio: "210 / 297", art: 0, label: "GUXO 3", desc: "Proyecto Guxo 3.", cover: "img/guxo3.png", media: ["img/guxo3.png"] },
+      { slug: "pbr-x-el-baifo", title: "PBR X EL BAIFO", category: "POSTERS", year: "—", format: "Imagen", tools: "—", ratio: "210 / 297", art: 0, label: "PBR X EL BAIFO", desc: "Proyecto PBR x El Baifo.", cover: "img/pbr x el baifo.png", media: ["img/pbr x el baifo.png"] }
     ];
 
     const EMAIL = "hola@pablomonroy.com";
@@ -578,7 +577,7 @@
     let currentCols = getLimits().def, lastLayoutCols = 0;
     const pad = (n) => String(n).padStart(2, "0");
     const isVideoFile = (u) => /\.(mp4|webm|mov)(\?.*)?$/i.test(u);
-    const parseRatio = (r) => { const p = String(r || "1 / 1").split("/").map(Number); return (p.length === 2 && p[0] > 0 && p[1] > 0) ? p[1] / p[0] : 1; };
+    const parseRatio = (r) => { const p = String(r || "210 / 297").split("/").map(Number); return (p.length === 2 && p[0] > 0 && p[1] > 0) ? p[1] / p[0] : (297 / 210); };
     const isGalleryActive = () => !galleryView.hidden && startScreen.hidden && projectView.hidden && aboutModal.hidden && toolsModal.hidden && contactModal.hidden;
 
     function playAllGalleryVideos() {
@@ -729,6 +728,8 @@
           const img = document.createElement("img");
           img.src = "img/Modo Sport.png";
           img.alt = p.title;
+          img.style.aspectRatio = "210 / 297";
+          img.style.objectFit = "contain";
           btn.prepend(img);
         });
         v.src = vid;
@@ -738,8 +739,8 @@
         img.src = p.cover;
         img.alt = p.title;
         img.loading = "lazy";
-        img.style.aspectRatio = p.ratio || "4 / 5";
-        img.style.objectFit = "cover";
+        img.style.aspectRatio = "210 / 297";
+        img.style.objectFit = "contain";
         btn.appendChild(img);
       }
 
@@ -790,7 +791,7 @@
         let t = 0;
         for (let i = 1; i < h.length; i++) if (h[i] < h[t]) t = i;
         cols[t].appendChild(buildTile(p, idx));
-        h[t] += parseRatio(p.ratio) + 0.04;
+        h[t] += parseRatio(p.category === "POSTERS" ? "210 / 297" : p.ratio) + 0.04;
       });
       playAllGalleryVideos();
     }
