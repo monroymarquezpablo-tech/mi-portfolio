@@ -162,7 +162,7 @@
     .tile { position: relative; display: block; width: 100%; overflow: hidden; background: var(--mat); border: 1px solid rgba(44, 255, 125, 0.2); border-radius: 3px; padding: 0; text-align: left; transition: border-color 0.16s ease, box-shadow 0.16s ease; }
     .tile:hover { border-color: var(--green); box-shadow: 0 0 22px rgba(44, 255, 125, 0.36); z-index: 2; }
     .tile img { display: block; width: 100%; height: auto; aspect-ratio: 210 / 297; object-fit: contain; background: #07110b; transition: transform 0.26s ease; }
-    .tile video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #08120c; transition: transform 0.26s ease; }
+    .tile video { display: block; width: 100%; height: auto; object-fit: contain; background: #08120c; transition: transform 0.26s ease; }
     .tile:hover img, .tile:hover video { transform: scale(1.025); }
     .video-badge { position: absolute; top: 8px; right: 8px; z-index: 3; display: inline-flex; align-items: center; gap: 0.32rem; background: rgba(5, 11, 7, 0.86); border: 1px solid var(--green); color: var(--green); font-family: var(--font-pixel); font-size: 0.68rem; letter-spacing: 0.08em; padding: 0.14rem 0.42rem; pointer-events: none; }
     .rec-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 6px var(--green); animation: pulse 1.2s ease-in-out infinite; }
@@ -519,7 +519,7 @@
       { slug: "modo-sport", title: "MODO SPORT", category: "POSTERS", year: "2026", format: "Digital", tools: "Photoshop", ratio: "210 / 297", art: 0, label: "MODO SPORT", desc: "Póster Modo Sport.", cover: "img/Modo Sport.png", media: ["img/Modo Sport.png"] },
       { slug: "mvrk", title: "MVRK", category: "VIDEOS", year: "2026", format: "MP4", tools: "Premiere", ratio: "16 / 9", art: 1, label: "MVRK", desc: "Aftermovie Mvrk @mvrkx1 Movistar Arena Madrid “ME FUI” 06/02/2026", cover: "video/murk-loop.mp4", media: ["video/murk.mp4"] },
       { slug: "semprecor", title: "SEMPRECOR", category: "POSTERS", year: "—", format: "Imagen", tools: "—", ratio: "210 / 297", art: 0, label: "SEMPRECOR", desc: "Proyecto Semprecor.", cover: "img/SEMPRECOR.png", media: ["img/SEMPRECOR.png"] },
-      { slug: "bon-7-4", title: "Número 7 · Bon Calso", category: "VIDEOS", year: "2026", format: "MP4", tools: "Vídeo", ratio: "16 / 9", art: 1, label: "Número 7 · Bon Calso", desc: "Vídeo Número 7 · Bon Calso.", cover: "video/bon7.4.mp4", media: ["video/bon7.4.mp4"] },
+      { slug: "bon-7-4", title: "Número 7 · Bon Calso", category: "VIDEOS", year: "2026", format: "MP4", tools: "Vídeo", ratio: "1 / 1", art: 1, label: "Número 7 · Bon Calso", desc: "Vídeo Número 7 · Bon Calso.", cover: "video/bon7.4.mp4", media: ["video/bon7.4.mp4"] },
       { slug: "bella-vista", title: "BELLA VISTA", category: "POSTERS", year: "—", format: "Imagen", tools: "—", ratio: "210 / 297", art: 0, label: "BELLA VISTA", desc: "Proyecto Bella Vista.", cover: "img/Bella Vista.png", media: ["img/Bella Vista.png"] },
       { slug: "q1", title: "Q1", category: "POSTERS", year: "—", format: "Imagen", tools: "—", ratio: "210 / 297", art: 0, label: "Q1", desc: "Proyecto Q1.", cover: "img/q1.png", media: ["img/q1.png"] },
       { slug: "a0-blanco", title: "A0 BLANCO", category: "POSTERS", year: "—", format: "Imagen", tools: "—", ratio: "210 / 297", art: 0, label: "A0 BLANCO", desc: "Proyecto A0 blanco.", cover: "img/A0 blanco.png", media: ["img/A0 blanco.png"] },
@@ -697,7 +697,7 @@
         v.playsInline = true;
         v.preload = "metadata";
         v.style.aspectRatio = p.ratio || "16 / 9";
-        v.style.objectFit = "cover";
+        v.style.objectFit = "contain";
         v.addEventListener("error", () => {
           v.remove();
           const img = document.createElement("img");
