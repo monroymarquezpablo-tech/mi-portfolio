@@ -154,12 +154,16 @@
     .filter-pill:hover { color: var(--ink); border-color: var(--green); }
     .filter-pill[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #031107; font-weight: 700; box-shadow: 0 0 12px rgba(44, 255, 125, 0.38); }
     .work-count { font-family: var(--font-pixel); font-size: 0.76rem; color: var(--muted); margin-left: 0.3rem; }
-    .masonry-section { padding: 12px clamp(10px, 1.5vw, 22px) 96px; width: 100%; }
-    .masonry-grid { --gap: 8px; display: flex; align-items: flex-start; gap: var(--gap); width: 100%; }
+    .masonry-section { padding: 18px clamp(18px, 3.2vw, 48px) 104px; width: 100%; }
+    .masonry-grid { --gap: 14px; display: flex; align-items: flex-start; gap: var(--gap); width: 100%; }
+    .masonry-grid[data-cols="5"],
+    .masonry-grid[data-cols="6"] { --gap: 10px; }
     .masonry-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: var(--gap); }
-    .tile { position: relative; display: block; width: 100%; overflow: hidden; background: var(--mat); border: 1px solid rgba(44, 255, 125, 0.2); padding: 0; text-align: left; transition: border-color 0.16s ease, box-shadow 0.16s ease; }
+    .tile { position: relative; display: block; width: 100%; overflow: hidden; background: var(--mat); border: 1px solid rgba(44, 255, 125, 0.2); border-radius: 3px; padding: 0; text-align: left; transition: border-color 0.16s ease, box-shadow 0.16s ease; }
     .tile:hover { border-color: var(--green); box-shadow: 0 0 22px rgba(44, 255, 125, 0.36); z-index: 2; }
-    .tile img, .tile video { display: block; width: 100%; height: auto; background: #08120c; transition: transform 0.26s ease; }
+    .tile img, .tile video { display: block; width: 100%; height: auto; max-height: 52svh; object-fit: cover; background: #08120c; transition: transform 0.26s ease; }
+    .masonry-grid[data-cols="2"] .tile img,
+    .masonry-grid[data-cols="2"] .tile video { max-height: 62svh; }
     .tile:hover img, .tile:hover video { transform: scale(1.025); }
     .video-badge { position: absolute; top: 8px; right: 8px; z-index: 3; display: inline-flex; align-items: center; gap: 0.32rem; background: rgba(5, 11, 7, 0.86); border: 1px solid var(--green); color: var(--green); font-family: var(--font-pixel); font-size: 0.68rem; letter-spacing: 0.08em; padding: 0.14rem 0.42rem; pointer-events: none; }
     .rec-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 6px var(--green); animation: pulse 1.2s ease-in-out infinite; }
@@ -265,6 +269,8 @@
     .cs-bio-card { width: min(500px, 100%); background: linear-gradient(180deg, rgba(11, 29, 18, 0.88) 0%, rgba(5, 13, 8, 0.92) 100%); border: 1px solid rgba(44, 255, 125, 0.32); border-top: 3px solid var(--green); padding: 1rem 1.2rem 1.15rem; backdrop-filter: blur(6px); }
     .cs-bio-tag { font-family: var(--font-pixel); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--green); margin-bottom: 0.5rem; display: flex; justify-content: space-between; }
     .cs-bio-text { margin: 0; color: #dfffe9; font-size: clamp(0.84rem, 1.3vw, 0.96rem); line-height: 1.55; }
+    .cs-bio-card.is-shake { animation: cardShake 0.32s ease; }
+    @keyframes cardShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 70% { transform: translateX(5px); } }
     .cs-roster-dock { position: fixed; left: 50%; bottom: 62px; transform: translateX(-50%); z-index: 6; display: flex; align-items: center; gap: clamp(0.35rem, 1vw, 0.65rem); }
     .cs-arrow { font-family: var(--font-pixel); font-size: clamp(1.35rem, 2.5vw, 1.9rem); color: #e8fff0; padding: 0.25rem 0.45rem; }
     .cs-slots { display: flex; align-items: center; gap: clamp(0.38rem, 0.9vw, 0.65rem); }
