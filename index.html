@@ -253,38 +253,26 @@
     .win-title { font-family: var(--font-display); font-style: italic; font-weight: 900; font-size: clamp(1.7rem, 4vw, 2.4rem); text-transform: uppercase; margin: 1rem 0 0.5rem; color: var(--ink); text-shadow: 0 3px 0 var(--green-deep), 0 0 18px rgba(44, 255, 125, 0.35); }
     .win-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--line-soft); }
 
-    /* Dock macOS clásico (sin estética arcade ni ficha de nivel) */
-    .arcade-window.is-mac-window {
-      width: min(860px, 100%);
-      background: rgba(235, 238, 242, 0.92);
-      color: #181a1f;
-      border: 1px solid rgba(255, 255, 255, 0.75);
-      border-radius: 18px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
-      backdrop-filter: blur(18px);
-    }
-    .arcade-window.is-mac-window .pv-head { color: #3a3f47; border-bottom-color: rgba(0, 0, 0, 0.12); }
-    .arcade-window.is-mac-window .chip-btn { background: rgba(255, 255, 255, 0.75); color: #181a1f; border-color: rgba(0, 0, 0, 0.18); }
-    .arcade-window.is-mac-window .win-title { color: #14161a; text-shadow: none; font-style: normal; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif; margin: 0.9rem 0 0.35rem; }
-    .mac-dock-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin: 0.4rem 0 0.85rem; font-size: 0.8rem; color: #4b525c; }
+    /* Dock macOS clásico dentro de ventana verde arcade */
+    .arcade-window.is-dock-window { width: min(860px, 100%); }
+    .mac-dock-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin: 0.4rem 0 0.85rem; font-family: var(--font-pixel); font-size: 0.78rem; color: var(--muted); }
     .mac-dock-scroller {
       position: relative; width: 100%; overflow-x: auto; overflow-y: visible;
-      padding: 36px 22px 16px; border-radius: 22px;
-      background: rgba(190, 195, 202, 0.78); border: 1px solid rgba(255, 255, 255, 0.72);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 12px 28px rgba(0, 0, 0, 0.25);
+      padding: 76px 22px 18px; border-radius: 22px;
+      background: rgba(190, 195, 202, 0.82); border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 14px 32px rgba(0, 0, 0, 0.45);
       cursor: grab; user-select: none; scrollbar-width: none;
     }
     .mac-dock-scroller::-webkit-scrollbar { display: none; }
     .mac-dock-scroller.is-dragging { cursor: grabbing; }
     .mac-dock-row { display: flex; align-items: flex-end; gap: 12px; width: max-content; }
-    .mac-dock-sep { width: 1.5px; height: 46px; margin: 0 4px 18px; background: rgba(24, 26, 31, 0.26); flex: 0 0 auto; }
-    .mac-app { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 0 0 auto; }
-    .mac-app-tip { position: absolute; top: -28px; left: 50%; transform: translateX(-50%); padding: 2px 8px; border-radius: 6px; background: rgba(28, 30, 34, 0.92); color: #fff; font-size: 0.72rem; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.14s ease; }
+    .mac-dock-sep { width: 1.5px; height: 46px; margin: 0 4px 18px; background: rgba(24, 26, 31, 0.28); flex: 0 0 auto; }
+    .mac-app { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 0 0 auto; z-index: 1; }
+    .mac-app:hover { z-index: 10; }
+    .mac-app-tip { position: absolute; top: -34px; left: 50%; transform: translate(-50%, 0); padding: 3px 9px; border-radius: 6px; background: rgba(20, 22, 26, 0.94); color: #ffffff; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif; font-size: 0.74rem; font-weight: 600; white-space: nowrap; opacity: 0; pointer-events: none; z-index: 20; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4); transition: opacity 0.14s ease, transform 0.12s ease; }
     .mac-app:hover .mac-app-tip { opacity: 1; }
-    .mac-app-icon { width: 58px; height: 58px; border-radius: 14px; display: grid; place-items: center; box-shadow: 0 8px 16px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.35); transition: transform 0.12s ease; pointer-events: none; }
-    .mac-app-name { font-size: 0.7rem; color: #23272e; max-width: 82px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .arcade-window.is-mac-window .win-actions { border-top-color: rgba(0, 0, 0, 0.12); }
-    .arcade-window.is-mac-window .chip-solid { background: #1d1f24; border-color: #1d1f24; color: #fff; }
+    .mac-app-icon { width: 58px; height: 58px; border-radius: 14px; display: grid; place-items: center; box-shadow: 0 8px 16px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35); transition: transform 0.12s ease; pointer-events: none; }
+    .mac-app-name { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif; font-size: 0.7rem; color: #1f2329; max-width: 82px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     [hidden] { display: none !important; }
 
@@ -458,9 +446,9 @@
   </section>
 
   <div class="modal-backdrop" id="tools-modal" hidden role="dialog" aria-modal="true" aria-labelledby="tools-title">
-    <div class="arcade-window is-mac-window">
+    <div class="arcade-window is-dock-window">
       <div class="pv-head">
-        <span>Dock</span>
+        <span>INVENTARIO // DOCK</span>
         <button class="chip-btn" type="button" data-close-modal>Cerrar ✕</button>
       </div>
       <h2 class="win-title" id="tools-title">Herramientas</h2>
@@ -596,11 +584,18 @@
       const items = dockRow.querySelectorAll(".mac-app");
       items.forEach((item) => {
         const icon = item.querySelector(".mac-app-icon");
-        if (typeof clientX !== "number") { icon.style.transform = ""; return; }
+        const tip = item.querySelector(".mac-app-tip");
+        if (typeof clientX !== "number") {
+          icon.style.transform = "";
+          if (tip) tip.style.transform = "translate(-50%, 0)";
+          return;
+        }
         const r = item.getBoundingClientRect();
         const dist = Math.abs(clientX - (r.left + r.width / 2));
         const scale = dist < 110 ? 1 + (1 - dist / 110) * 0.55 : 1;
-        icon.style.transform = `translateY(${(scale - 1) * -28}px) scale(${scale.toFixed(3)})`;
+        const lift = (scale - 1) * -28;
+        icon.style.transform = `translateY(${lift.toFixed(1)}px) scale(${scale.toFixed(3)})`;
+        if (tip) tip.style.transform = `translate(-50%, ${(lift - (scale - 1) * 32).toFixed(1)}px)`;
       });
     }
 
