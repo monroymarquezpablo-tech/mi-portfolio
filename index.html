@@ -207,10 +207,6 @@
     #project-view .pv-zoom-box img {
       width: auto; height: auto; max-width: 100%; max-height: calc(100svh - 2.8rem); object-fit: contain;
     }
-    @media (max-width: 860px) {
-      #project-view .pv-stage-col { min-height: auto; max-height: none; padding-top: 2rem; }
-      #project-view .pv-frame-wrap, #project-view .pv-zoom-box, #project-view .pv-zoom-box img { max-height: 70svh; }
-    }
 
     .char-select {
       position: fixed; inset: 0; z-index: 80; display: flex; flex-direction: column; justify-content: space-between; overflow-y: auto; overflow-x: hidden;
@@ -286,15 +282,118 @@
     #start-screen .arcade-title.is-split::before { content: none; }
     #start-screen .arcade-title .arcade-letter-face { display: inline-block; padding: 0 0.22em; margin: 0 -0.22em; background: linear-gradient(180deg, #eafff2 0%, #9affc1 36%, #2cff7d 72%, #13a84c 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
+    /* ============================================================
+       RESPONSIVE MÓVIL (SIN AFECTAR A ORDENADOR)
+       ============================================================ */
     @media (max-width: 860px) {
-      .project-view { grid-template-columns: 1fr; }
-      .pv-info-col { border-left: 0; border-top: 1px solid var(--line); }
-      .g-header { grid-template-columns: auto 1fr; }
+      .hud-top { padding: 0.85rem 1rem; gap: 0.5rem; }
+      .hud-lives { gap: 0.45rem; font-size: 0.78rem; }
+      .px-heart { width: 17px; height: 15px; }
+      .hud-right { gap: 0.5rem; }
+      .battery { transform: scale(0.85); transform-origin: right center; }
+      .start-center { padding: 0 0.85rem 4.2rem; }
+      .menu-buttons { display: grid; grid-template-columns: 1fr 1fr; width: 100%; max-width: 390px; gap: 0.65rem; }
+      .arcade-btn { min-width: 0; width: 100%; padding: 0.68rem 0.6rem; font-size: 0.82rem; }
+      .hud-bottom { padding: 0 1rem 0.85rem; font-size: 0.72rem; gap: 0.5rem; }
+
+      .g-header { grid-template-columns: auto 1fr; padding: 0 0.75rem; }
       .g-nav { display: none; }
-      .cs-stage { grid-template-columns: 1fr; align-items: center; text-align: center; padding-bottom: 118px; }
-      .cs-info-col { align-items: center; }
-      .cs-roster-dock { bottom: 60px; width: 100%; justify-content: center; }
+      .g-brand { font-size: 0.8rem; }
+      .g-right { gap: 0.35rem; }
+      .chip-btn, .chip-solid { padding: 0.26rem 0.48rem; font-size: 0.72rem; }
+
+      .works-toolbar { padding: 0.6rem 0.75rem 0.58rem; }
+      .toolbar-row-top { grid-template-columns: 1fr; gap: 0.5rem; }
+      .search-wrap { width: 100%; }
+      .size-slider-box { justify-self: stretch; width: 100%; justify-content: space-between; }
+      .size-slider { flex: 1; width: auto; }
+      .toolbar-right-label { display: none; }
+      .masonry-section { padding: 12px 12px 92px; }
+      .masonry-grid { --gap: 8px; }
+      .floating-random { bottom: 14px; padding: 0.48rem 1rem; font-size: 0.76rem; }
+
+      .project-view,
+      .project-view.is-modo-sport {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      #project-view .pv-stage-col {
+        min-height: auto;
+        max-height: none;
+        overflow: visible;
+        padding: 1rem 0.85rem 0.75rem;
+        gap: 0.85rem;
+      }
+      #project-view .pv-frame-wrap,
+      .project-view.is-modo-sport .pv-frame-wrap {
+        width: auto;
+        max-width: 92vw;
+        max-height: 70svh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #project-view .pv-zoom-box,
+      .project-view.is-modo-sport .pv-zoom-box {
+        width: auto;
+        max-width: 92vw;
+        max-height: 70svh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+      #project-view .pv-zoom-box img,
+      .project-view.is-modo-sport .pv-zoom-box img {
+        width: auto;
+        height: auto;
+        max-width: 92vw;
+        max-height: 70svh;
+        aspect-ratio: 210 / 297;
+        object-fit: contain;
+        transform: none;
+      }
+      #project-view .pv-zoom-box.is-zoomed img {
+        transform: scale(1.85);
+      }
+      .pv-frame-wrap video { max-height: 56svh; }
+      .pv-info-col { border-left: 0; border-top: 1px solid var(--line); padding: 1rem 0.95rem 1.4rem; gap: 1.1rem; }
+      .pv-title { font-size: 1.55rem; margin: 0.8rem 0 0.75rem; }
+      .pv-meta { gap: 0.65rem; font-size: 0.8rem; }
+
+      .cs-header { padding: 0.75rem 0.9rem 0; }
+      .cs-stage {
+        grid-template-columns: 1fr;
+        align-items: center;
+        text-align: center;
+        padding: 0.4rem 0.9rem 116px;
+        gap: 0.6rem;
+      }
+      .cs-character-col { min-height: 210px; height: auto; }
+      .cs-char-img { max-height: 36svh; transform: translateY(6px); }
+      .cs-info-col { align-items: center; padding-bottom: 0.5rem; }
+      .cs-graff-fallback { transform: rotate(-4deg); align-items: center; padding: 0.2rem 0 0.4rem; }
+      .cs-spray-line { font-size: clamp(2.1rem, 9.5vw, 3rem); }
+      .cs-spray-line.line-2 { margin-left: 0; }
+      .cs-bio-card { padding: 0.8rem 0.95rem; }
+      .cs-roster-dock { bottom: 58px; width: 100%; justify-content: center; padding: 0 0.4rem; }
+      .cs-slot { width: 44px; height: 56px; }
+      .cs-slot.active { width: 54px; height: 68px; }
+      .cs-bottom-bar { font-size: 0.72rem; padding: 0.45rem 0.75rem; gap: 0.5rem; flex-wrap: wrap; }
+      .cs-ctrl-group { gap: 0.65rem; }
+
+      .modal-backdrop { padding: 0.65rem; }
+      .arcade-window { padding: 1rem; max-height: 92svh; }
+      .mac-dock-bar { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+      .mac-dock-stage { padding: 62px 4px 16px; border-radius: 18px; }
+      .mac-dock-scroller { padding: 12px 14px 10px; border-radius: 16px; }
+      .mac-app-icon { width: 48px; height: 48px; border-radius: 12px; }
+      .mac-app-name { max-width: 68px; font-size: 0.64rem; }
+      .win-actions { gap: 0.45rem; }
     }
+
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
   </style>
 </head>
